@@ -1,0 +1,59 @@
+{
+  "timestamp": "2026-12-16T15:20:44-0500",
+  "kernel": "6.8.0-155-generic",
+  "python": "3.11.18",
+  "user": "zwang266",
+  "gpu": {
+    "name": "NVIDIA A100-PCIE-40GB",
+    "uuid": "GPU-92d9a6cc-5f22-6c2c-6ffd-b1b25e32e5e7",
+    "pci_bus_id": "00000000:CA:00.0",
+    "memory_total_mib": 40960.0,
+    "driver_version": "620.73.04",
+    "nvml_cuda_driver_version": 13050,
+    "gpu_count": 1,
+    "mig_mode_current": 0,
+    "mig_mode_pending": 0,
+    "persistence_mode": 0,
+    "compute_mode": 0,
+    "power_limits_w": {
+      "min_w": 150.0,
+      "max_w": 250.0,
+      "default_w": 250.0,
+      "current_w": 250.0,
+      "enforced_w": 250.0
+    },
+    "power_limit_control_permitted": false,
+    "power_limit_control_message": "Insufficient Permissions",
+    "power_limit_after_probe_w": 250.0,
+    "nvml_energy_counter_available": true,
+    "nvml_power_instant_available": true,
+    "nvml_power_usage_available": true,
+    "clock_event_reasons_available": true,
+    "current_utilization": {
+      "gpu": 0,
+      "memory": 0
+    },
+    "running_gpu_pids": [],
+    "temperature_c": 42
+  },
+  "torch": {
+    "version": "2.15.0+cu132",
+    "cuda": "13.2",
+    "cudnn": 92600,
+    "cuda_available": true,
+    "bf16_supported": true,
+    "device_name": "NVIDIA A100-PCIE-40GB"
+  },
+  "scheduler": {
+    "sbatch": null,
+    "squeue": null,
+    "qsub": null,
+    "bsub": null,
+    "flux": null,
+    "detected": false
+  },
+  "disk_home_free_gib": 22.565101623535156,
+  "cpu_count": 48,
+  "nvidia_smi": "Wed Dec 16 15:20:45 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 620.73.04              KMD Version: 620.73.04     CUDA UMD Version: 13.5     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA A100-PCIE-40GB          Off |   00000000:CA:00.0 Off |                    0 |\n| N/A   42C    P0             33W /  250W |       4MiB /  40960MiB |      0%      Default |\n|                                         |                        |             Disabled |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|  No running processes found                                                             |\n+-----------------------------------------------------------------------------------------+",
+  "_sanitized": "hostname and user lists removed for publication; original kept on the server"
+}

@@ -1,0 +1,222 @@
+{
+  "config": {
+    "gpu_index": 0,
+    "model": {
+      "n_layers": 24,
+      "d_model": 2048,
+      "n_heads": 16,
+      "d_ff": 8192,
+      "vocab_size": 50257,
+      "seq_len": 1024,
+      "tied_embeddings": true,
+      "dropout": 0.0
+    },
+    "training": {
+      "dtype": "bf16",
+      "optimizer": "adamw",
+      "lr": 0.0001,
+      "betas": [
+        0.9,
+        0.95
+      ],
+      "weight_decay": 0.1,
+      "grad_clip": 1.0,
+      "seed": 1234,
+      "data_seed": 4321,
+      "token_pool_batches": 16
+    },
+    "memory_test": {
+      "micro_batch_sizes": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "steps": 6,
+      "max_reserved_fraction": 0.8
+    },
+    "measurement": {
+      "sample_interval_s": 0.1,
+      "warmup_steps": 50,
+      "warmup_min_seconds": 20,
+      "measure_min_steps": 300,
+      "measure_min_seconds": 60,
+      "cooldown_between_runs_s": 30,
+      "idle_duration_s": 120,
+      "idle_settle_s": 30
+    },
+    "experiments": {
+      "repetitions": 5,
+      "exclusive_gpu_confirmed": false,
+      "power_levels_w": [
+        150,
+        175,
+        200,
+        225,
+        250
+      ],
+      "batch_scaling": true
+    },
+    "runtime": {
+      "max_total_hours": 8.0,
+      "run_timeout_s": 1800,
+      "max_attempts_per_run": 3,
+      "wait_for_foreign_procs_s": 900
+    }
+  },
+  "config_sha256_12": "f6997abc6bbc",
+  "n_params": 1313626112,
+  "selected_micro_batch_size": 4,
+  "feasible_micro_batch_sizes": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "memory_test": {
+    "1": {
+      "mode": "memtest",
+      "mbs": 1,
+      "ok": true,
+      "n_params": 1313626112,
+      "losses": [
+        11.19517707824707,
+        11.304315567016602,
+        11.23901081085205,
+        11.220157623291016,
+        11.229240417480469,
+        11.275995254516602
+      ],
+      "peak_allocated_gib": 19.966060161590576,
+      "peak_reserved_gib": 23.40234375,
+      "total_gib": 39.51995849609375,
+      "reserved_fraction": 0.5921651904647912,
+      "rough_step_s": 0.17330472299969793,
+      "finite": true
+    },
+    "2": {
+      "mode": "memtest",
+      "mbs": 2,
+      "ok": true,
+      "n_params": 1313626112,
+      "losses": [
+        11.188299179077148,
+        11.229887008666992,
+        11.25833797454834,
+        11.230623245239258,
+        11.20297622680664,
+        11.259559631347656
+      ],
+      "peak_allocated_gib": 21.675452709197998,
+      "peak_reserved_gib": 26.26171875,
+      "total_gib": 39.51995849609375,
+      "reserved_fraction": 0.6645178727248859,
+      "rough_step_s": 0.23180740800004665,
+      "finite": true
+    },
+    "4": {
+      "mode": "memtest",
+      "mbs": 4,
+      "ok": true,
+      "n_params": 1313626112,
+      "losses": [
+        11.1937894821167,
+        11.246845245361328,
+        11.245538711547852,
+        11.23054313659668,
+        11.204769134521484,
+        11.209407806396484
+      ],
+      "peak_allocated_gib": 26.230971813201904,
+      "peak_reserved_gib": 26.75,
+      "total_gib": 39.51995849609375,
+      "reserved_fraction": 0.6768731804878803,
+      "rough_step_s": 0.3450581550005154,
+      "finite": true
+    },
+    "8": {
+      "mode": "memtest",
+      "mbs": 8,
+      "ok": true,
+      "n_params": 1313626112,
+      "losses": [
+        11.214406967163086,
+        11.254636764526367,
+        11.204130172729492,
+        11.228935241699219,
+        11.201360702514648,
+        11.198038101196289
+      ],
+      "peak_allocated_gib": 35.335097312927246,
+      "peak_reserved_gib": 36.57421875,
+      "total_gib": 39.51995849609375,
+      "reserved_fraction": 0.9254619726793257,
+      "rough_step_s": 0.5581433658329237,
+      "finite": true
+    }
+  },
+  "controlled_power_sweep": false,
+  "power_limit_control_permitted": false,
+  "original_power_limit_w": 250.0,
+  "power_limits_w": {
+    "min_w": 150.0,
+    "max_w": 250.0,
+    "default_w": 250.0,
+    "current_w": 250.0,
+    "enforced_w": 250.0
+  },
+  "tokens_per_step_selected": 4096,
+  "conditions": [
+    [
+      "B_default_power_baseline",
+      null,
+      4
+    ],
+    [
+      "C_batch_scaling_default_power",
+      null,
+      1
+    ],
+    [
+      "C_batch_scaling_default_power",
+      null,
+      2
+    ],
+    [
+      "C_batch_scaling_default_power",
+      null,
+      8
+    ]
+  ],
+  "plan": [
+    {
+      "run_id": "C_batch_scaling_default_power_pdefault_mbs1_r1",
+      "experiment": "C_batch_scaling_default_power",
+      "power_w": null,
+      "mbs": 1,
+      "rep": 1
+    },
+    {
+      "run_id": "C_batch_scaling_default_power_pdefault_mbs2_r1",
+      "experiment": "C_batch_scaling_default_power",
+      "power_w": null,
+      "mbs": 2,
+      "rep": 1
+    },
+    {
+      "run_id": "C_batch_scaling_default_power_pdefault_mbs8_r1",
+      "experiment": "C_batch_scaling_default_power",
+      "power_w": null,
+      "mbs": 8,
+      "rep": 1
+    },
+    {
+      "run_id": "B_default_power_baseline_pdefault_mbs4_r1",
+      "experiment": "B_default_power_baseline",
+      "power_w": null,
+      "mbs": 4,
+      "rep": 1
+    }
+  ],
+  "smoke": true
+}

@@ -1,0 +1,2 @@
+
+==== 2026-12-16 15:26:39 /home/zwang266/miniconda3/envs/neo/bin/python scripts/benchmark.py idle --out /home/zwang266/ODC_A100_Profiling/data/raw/runs/A_idle_pre --run-id A_idle_pre --duration 120 --settle 30 --config /home/zwang266/ODC_A100_Profiling/config.yaml

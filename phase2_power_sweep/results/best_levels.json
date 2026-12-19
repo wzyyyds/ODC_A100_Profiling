@@ -1,0 +1,212 @@
+{
+  "highest_throughput": {
+    "power_limit_w": 250.0,
+    "mean": 14218.734649205517,
+    "ci95": 4.157897070128729,
+    "not_significantly_different_levels_welch_p_ge_0.05": []
+  },
+  "lowest_energy_per_token": {
+    "power_limit_w": 170.0,
+    "mean": 0.014200589192708332,
+    "ci95": 4.410846579248564e-05,
+    "not_significantly_different_levels_welch_p_ge_0.05": []
+  },
+  "lowest_incremental_energy_per_token": {
+    "power_limit_w": 150.0,
+    "mean": 0.011330594021642812,
+    "ci95": 1.8574501839617007e-05,
+    "not_significantly_different_levels_welch_p_ge_0.05": []
+  },
+  "highest_efficiency": {
+    "power_limit_w": 170.0,
+    "mean": 70.41996543471873,
+    "ci95": 0.21846211404086727,
+    "not_significantly_different_levels_welch_p_ge_0.05": []
+  },
+  "throughput_loss_budgets": {
+    "loss_le_5pct": {
+      "mean_based": {
+        "power_limit_w": 220.0,
+        "throughput_reduction_pct": 3.8622523181660595,
+        "energy_saving_equal_tokens_pct": 7.921217572858641,
+        "energy_saving_ci95": [
+          7.82263471187728,
+          8.012182772769307
+        ],
+        "incremental_energy_saving_pct": 9.6415951489067,
+        "feasible_levels": [
+          220.0,
+          230.0,
+          240.0,
+          250.0
+        ]
+      },
+      "conservative_ci_upper": {
+        "power_limit_w": 220.0,
+        "throughput_reduction_pct": 3.8622523181660595,
+        "energy_saving_equal_tokens_pct": 7.921217572858641,
+        "energy_saving_ci95": [
+          7.82263471187728,
+          8.012182772769307
+        ],
+        "incremental_energy_saving_pct": 9.6415951489067,
+        "feasible_levels": [
+          220.0,
+          230.0,
+          240.0,
+          250.0
+        ]
+      }
+    },
+    "loss_le_10pct": {
+      "mean_based": {
+        "power_limit_w": 190.0,
+        "throughput_reduction_pct": 9.282619929983882,
+        "energy_saving_equal_tokens_pct": 15.672757413626181,
+        "energy_saving_ci95": [
+          15.570156486651092,
+          15.771199990908508
+        ],
+        "incremental_energy_saving_pct": 19.4057470749596,
+        "feasible_levels": [
+          190.0,
+          200.0,
+          210.0,
+          220.0,
+          230.0,
+          240.0,
+          250.0
+        ]
+      },
+      "conservative_ci_upper": {
+        "power_limit_w": 190.0,
+        "throughput_reduction_pct": 9.282619929983882,
+        "energy_saving_equal_tokens_pct": 15.672757413626181,
+        "energy_saving_ci95": [
+          15.570156486651092,
+          15.771199990908508
+        ],
+        "incremental_energy_saving_pct": 19.4057470749596,
+        "feasible_levels": [
+          190.0,
+          200.0,
+          210.0,
+          220.0,
+          230.0,
+          240.0,
+          250.0
+        ]
+      }
+    },
+    "loss_le_15pct": {
+      "mean_based": {
+        "power_limit_w": 180.0,
+        "throughput_reduction_pct": 12.2936954678039,
+        "energy_saving_equal_tokens_pct": 17.419973875294925,
+        "energy_saving_ci95": [
+          17.3383356602239,
+          17.506112582430262
+        ],
+        "incremental_energy_saving_pct": 21.95008555142779,
+        "feasible_levels": [
+          180.0,
+          190.0,
+          200.0,
+          210.0,
+          220.0,
+          230.0,
+          240.0,
+          250.0
+        ]
+      },
+      "conservative_ci_upper": {
+        "power_limit_w": 180.0,
+        "throughput_reduction_pct": 12.2936954678039,
+        "energy_saving_equal_tokens_pct": 17.419973875294925,
+        "energy_saving_ci95": [
+          17.3383356602239,
+          17.506112582430262
+        ],
+        "incremental_energy_saving_pct": 21.95008555142779,
+        "feasible_levels": [
+          180.0,
+          190.0,
+          200.0,
+          210.0,
+          220.0,
+          230.0,
+          240.0,
+          250.0
+        ]
+      }
+    },
+    "loss_le_20pct": {
+      "mean_based": {
+        "power_limit_w": 170.0,
+        "throughput_reduction_pct": 16.54197557234407,
+        "energy_saving_equal_tokens_pct": 17.96865924824781,
+        "energy_saving_ci95": [
+          17.78254890656152,
+          18.136432188102724
+        ],
+        "incremental_energy_saving_pct": 23.41421077324133,
+        "feasible_levels": [
+          170.0,
+          180.0,
+          190.0,
+          200.0,
+          210.0,
+          220.0,
+          230.0,
+          240.0,
+          250.0
+        ]
+      },
+      "conservative_ci_upper": {
+        "power_limit_w": 170.0,
+        "throughput_reduction_pct": 16.54197557234407,
+        "energy_saving_equal_tokens_pct": 17.96865924824781,
+        "energy_saving_ci95": [
+          17.78254890656152,
+          18.136432188102724
+        ],
+        "incremental_energy_saving_pct": 23.41421077324133,
+        "feasible_levels": [
+          170.0,
+          180.0,
+          190.0,
+          200.0,
+          210.0,
+          220.0,
+          230.0,
+          240.0,
+          250.0
+        ]
+      }
+    }
+  },
+  "pareto_optimal_levels_total_energy": [
+    170.0,
+    180.0,
+    190.0,
+    200.0,
+    210.0,
+    220.0,
+    230.0,
+    240.0,
+    250.0
+  ],
+  "pareto_optimal_levels_incremental_energy": [
+    150.0,
+    160.0,
+    170.0,
+    180.0,
+    190.0,
+    200.0,
+    210.0,
+    220.0,
+    230.0,
+    240.0,
+    250.0
+  ]
+}

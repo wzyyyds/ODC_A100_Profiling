@@ -1,0 +1,1 @@
+Fig. 1-5 (power-limit sweeps) were not generated because no controlled power-limit sweep was measured (NVML power-limit control not permitted / GPU not exclusive). figS* are a supplementary micro-batch scaling experiment at the fixed default power limit and are NOT a power sweep.

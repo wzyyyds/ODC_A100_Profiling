@@ -1,0 +1,10 @@
+{
+  "state": "COMPLETED",
+  "time": "2026-12-16 15:09:17",
+  "pid": 73963,
+  "reason": "4/4 valid runs",
+  "final_power_limit_w": 250.0,
+  "original_power_limit_w": 250.0,
+  "elapsed_h": 0.0739748564031389,
+  "finished": "2026-12-16 15:09:17"
+}

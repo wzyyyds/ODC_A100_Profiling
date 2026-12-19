@@ -1,0 +1,8 @@
+
+==== 2026-12-16 15:20:45 /home/zwang266/miniconda3/envs/neo/bin/python scripts/benchmark.py memtest --mbs 1 --out /home/zwang266/ODC_A100_Profiling/smoke_test/data/raw/memtest_mbs1 --config /home/zwang266/ODC_A100_Profiling/config.yaml
+
+==== 2026-12-16 15:21:05 /home/zwang266/miniconda3/envs/neo/bin/python scripts/benchmark.py memtest --mbs 2 --out /home/zwang266/ODC_A100_Profiling/smoke_test/data/raw/memtest_mbs2 --config /home/zwang266/ODC_A100_Profiling/config.yaml
+
+==== 2026-12-16 15:21:25 /home/zwang266/miniconda3/envs/neo/bin/python scripts/benchmark.py memtest --mbs 4 --out /home/zwang266/ODC_A100_Profiling/smoke_test/data/raw/memtest_mbs4 --config /home/zwang266/ODC_A100_Profiling/config.yaml
+
+==== 2026-12-16 15:21:45 /home/zwang266/miniconda3/envs/neo/bin/python scripts/benchmark.py memtest --mbs 8 --out /home/zwang266/ODC_A100_Profiling/smoke_test/data/raw/memtest_mbs8 --config /home/zwang266/ODC_A100_Profiling/config.yaml

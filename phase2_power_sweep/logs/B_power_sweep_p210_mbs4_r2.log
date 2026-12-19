@@ -1,0 +1,2 @@
+
+==== 2026-12-16 18:38:45 /home/zwang266/miniconda3/envs/neo/bin/python scripts/benchmark.py train --out /mnt/data/zwang266/ODC_A100_Profiling/phase2_power_sweep/data/raw/runs/B_power_sweep_p210_mbs4_r2 --run-id B_power_sweep_p210_mbs4_r2 --experiment B_power_sweep --rep 2 --seq 22 --requested-w 210 --gate-json {"threshold_c": 40, "waited_s": 30.0, "temp_c_at_launch": 36, "reached": true} --config /mnt/data/zwang266/ODC_A100_Profiling/phase2_power_sweep/configs/config.yaml

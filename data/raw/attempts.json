@@ -1,0 +1,22 @@
+{
+  "C_batch_scaling_default_power_pdefault_mbs1_r1": 1,
+  "C_batch_scaling_default_power_pdefault_mbs2_r1": 1,
+  "C_batch_scaling_default_power_pdefault_mbs8_r1": 1,
+  "B_default_power_baseline_pdefault_mbs4_r1": 1,
+  "C_batch_scaling_default_power_pdefault_mbs1_r2": 1,
+  "C_batch_scaling_default_power_pdefault_mbs2_r2": 1,
+  "B_default_power_baseline_pdefault_mbs4_r2": 1,
+  "C_batch_scaling_default_power_pdefault_mbs8_r2": 1,
+  "B_default_power_baseline_pdefault_mbs4_r3": 1,
+  "C_batch_scaling_default_power_pdefault_mbs1_r3": 1,
+  "C_batch_scaling_default_power_pdefault_mbs2_r3": 1,
+  "C_batch_scaling_default_power_pdefault_mbs8_r3": 1,
+  "C_batch_scaling_default_power_pdefault_mbs1_r4": 1,
+  "C_batch_scaling_default_power_pdefault_mbs2_r4": 1,
+  "B_default_power_baseline_pdefault_mbs4_r4": 1,
+  "C_batch_scaling_default_power_pdefault_mbs8_r4": 1,
+  "B_default_power_baseline_pdefault_mbs4_r5": 1,
+  "C_batch_scaling_default_power_pdefault_mbs2_r5": 1,
+  "C_batch_scaling_default_power_pdefault_mbs1_r5": 1,
+  "C_batch_scaling_default_power_pdefault_mbs8_r5": 1
+}

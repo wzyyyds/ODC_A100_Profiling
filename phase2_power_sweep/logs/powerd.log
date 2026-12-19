@@ -1,0 +1,68 @@
+2026-12-16 17:29:17 [odc_powerd 95166] start v1.0: GPU NVIDIA A100-PCIE-40GB GPU-92d9a6cc-5f22-6c2c-6ffd-b1b25e32e5e7; original limit 250.0 W; default 250.0 W; enforced 250.0 W; persistence_mode=0; client uid=473303; max runtime 8.00 h (deadline 2026-12-17 01:29:17); sha256=857886e323dc3a29c55f6c7f26cc39a9519e9a2c39820261b3b19efa5d40b9dc
+2026-12-16 17:29:17 [odc_powerd 95166] READY: listening on /run/odc-powerd/powerd.sock (allowed limits [150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250] W)
+2026-12-16 17:29:20 [odc_powerd 95166] SET 200 W: verified NVML limit=enforced=200.0 W; nvidia-smi 200.00/200.00 W
+2026-12-16 17:31:07 [odc_powerd 95166] SET 150 W: verified NVML limit=enforced=150.0 W; nvidia-smi 150.00/150.00 W
+2026-12-16 17:33:11 [odc_powerd 95166] RESTORED original limit (heartbeat timeout (90 s)): verified NVML limit=enforced=250.0 W; nvidia-smi 250.00/250.00 W
+2026-12-16 17:33:11 [odc_powerd 95166] SET 160 W: verified NVML limit=enforced=160.0 W; nvidia-smi 160.00/160.00 W
+2026-12-16 17:33:11 [odc_powerd 95166] RESTORED original limit (client request): verified NVML limit=enforced=250.0 W; nvidia-smi 250.00/250.00 W
+2026-12-16 17:33:11 [odc_powerd 95166] RESTORED original limit (client request): verified NVML limit=enforced=250.0 W; nvidia-smi 250.00/250.00 W
+2026-12-16 17:38:55 [odc_powerd 95166] SET 190 W: verified NVML limit=enforced=190.0 W; nvidia-smi 190.00/190.00 W
+2026-12-16 17:41:43 [odc_powerd 95166] SET 220 W: verified NVML limit=enforced=220.0 W; nvidia-smi 220.00/220.00 W
+2026-12-16 17:44:27 [odc_powerd 95166] SET 230 W: verified NVML limit=enforced=230.0 W; nvidia-smi 230.00/230.00 W
+2026-12-16 17:47:10 [odc_powerd 95166] SET 250 W: verified NVML limit=enforced=250.0 W; nvidia-smi 250.00/250.00 W
+2026-12-16 17:49:54 [odc_powerd 95166] SET 180 W: verified NVML limit=enforced=180.0 W; nvidia-smi 180.00/180.00 W
+2026-12-16 17:52:45 [odc_powerd 95166] SET 170 W: verified NVML limit=enforced=170.0 W; nvidia-smi 170.00/170.00 W
+2026-12-16 17:55:41 [odc_powerd 95166] SET 150 W: verified NVML limit=enforced=150.0 W; nvidia-smi 150.00/150.00 W
+2026-12-16 17:58:52 [odc_powerd 95166] SET 210 W: verified NVML limit=enforced=210.0 W; nvidia-smi 210.00/210.00 W
+2026-12-16 18:01:37 [odc_powerd 95166] SET 200 W: verified NVML limit=enforced=200.0 W; nvidia-smi 200.00/200.00 W
+2026-12-16 18:04:23 [odc_powerd 95166] SET 240 W: verified NVML limit=enforced=240.0 W; nvidia-smi 240.00/240.00 W
+2026-12-16 18:07:07 [odc_powerd 95166] SET 160 W: verified NVML limit=enforced=160.0 W; nvidia-smi 160.00/160.00 W
+2026-12-16 18:10:10 [odc_powerd 95166] SET 160 W: verified NVML limit=enforced=160.0 W; nvidia-smi 160.00/160.00 W
+2026-12-16 18:13:14 [odc_powerd 95166] SET 250 W: verified NVML limit=enforced=250.0 W; nvidia-smi 250.00/250.00 W
+2026-12-16 18:15:58 [odc_powerd 95166] SET 200 W: verified NVML limit=enforced=200.0 W; nvidia-smi 200.00/200.00 W
+2026-12-16 18:18:44 [odc_powerd 95166] SET 220 W: verified NVML limit=enforced=220.0 W; nvidia-smi 220.00/220.00 W
+2026-12-16 18:21:29 [odc_powerd 95166] SET 180 W: verified NVML limit=enforced=180.0 W; nvidia-smi 180.00/180.00 W
+2026-12-16 18:24:20 [odc_powerd 95166] SET 170 W: verified NVML limit=enforced=170.0 W; nvidia-smi 170.00/170.00 W
+2026-12-16 18:27:16 [odc_powerd 95166] SET 240 W: verified NVML limit=enforced=240.0 W; nvidia-smi 240.00/240.00 W
+2026-12-16 18:30:00 [odc_powerd 95166] SET 230 W: verified NVML limit=enforced=230.0 W; nvidia-smi 230.00/230.00 W
+2026-12-16 18:32:43 [odc_powerd 95166] SET 190 W: verified NVML limit=enforced=190.0 W; nvidia-smi 190.00/190.00 W
+2026-12-16 18:35:31 [odc_powerd 95166] SET 150 W: verified NVML limit=enforced=150.0 W; nvidia-smi 150.00/150.00 W
+2026-12-16 18:38:42 [odc_powerd 95166] SET 210 W: verified NVML limit=enforced=210.0 W; nvidia-smi 210.00/210.00 W
+2026-12-16 18:41:26 [odc_powerd 95166] SET 170 W: verified NVML limit=enforced=170.0 W; nvidia-smi 170.00/170.00 W
+2026-12-16 18:44:23 [odc_powerd 95166] SET 180 W: verified NVML limit=enforced=180.0 W; nvidia-smi 180.00/180.00 W
+2026-12-16 18:47:14 [odc_powerd 95166] SET 150 W: verified NVML limit=enforced=150.0 W; nvidia-smi 150.00/150.00 W
+2026-12-16 18:50:25 [odc_powerd 95166] SET 220 W: verified NVML limit=enforced=220.0 W; nvidia-smi 220.00/220.00 W
+2026-12-16 18:53:08 [odc_powerd 95166] SET 210 W: verified NVML limit=enforced=210.0 W; nvidia-smi 210.00/210.00 W
+2026-12-16 18:55:54 [odc_powerd 95166] SET 160 W: verified NVML limit=enforced=160.0 W; nvidia-smi 160.00/160.00 W
+2026-12-16 18:58:59 [odc_powerd 95166] SET 190 W: verified NVML limit=enforced=190.0 W; nvidia-smi 190.00/190.00 W
+2026-12-16 19:01:48 [odc_powerd 95166] SET 250 W: verified NVML limit=enforced=250.0 W; nvidia-smi 250.00/250.00 W
+2026-12-16 19:04:34 [odc_powerd 95166] SET 230 W: verified NVML limit=enforced=230.0 W; nvidia-smi 230.00/230.00 W
+2026-12-16 19:07:20 [odc_powerd 95166] SET 200 W: verified NVML limit=enforced=200.0 W; nvidia-smi 200.00/200.00 W
+2026-12-16 19:10:07 [odc_powerd 95166] SET 240 W: verified NVML limit=enforced=240.0 W; nvidia-smi 240.00/240.00 W
+2026-12-16 19:12:52 [odc_powerd 95166] SET 200 W: verified NVML limit=enforced=200.0 W; nvidia-smi 200.00/200.00 W
+2026-12-16 19:15:38 [odc_powerd 95166] SET 220 W: verified NVML limit=enforced=220.0 W; nvidia-smi 220.00/220.00 W
+2026-12-16 19:18:22 [odc_powerd 95166] SET 150 W: verified NVML limit=enforced=150.0 W; nvidia-smi 150.00/150.00 W
+2026-12-16 19:21:34 [odc_powerd 95166] SET 210 W: verified NVML limit=enforced=210.0 W; nvidia-smi 210.00/210.00 W
+2026-12-16 19:24:20 [odc_powerd 95166] SET 190 W: verified NVML limit=enforced=190.0 W; nvidia-smi 190.00/190.00 W
+2026-12-16 19:27:09 [odc_powerd 95166] SET 180 W: verified NVML limit=enforced=180.0 W; nvidia-smi 180.00/180.00 W
+2026-12-16 19:30:01 [odc_powerd 95166] SET 170 W: verified NVML limit=enforced=170.0 W; nvidia-smi 170.00/170.00 W
+2026-12-16 19:32:58 [odc_powerd 95166] SET 250 W: verified NVML limit=enforced=250.0 W; nvidia-smi 250.00/250.00 W
+2026-12-16 19:35:40 [odc_powerd 95166] SET 230 W: verified NVML limit=enforced=230.0 W; nvidia-smi 230.00/230.00 W
+2026-12-16 19:38:27 [odc_powerd 95166] SET 160 W: verified NVML limit=enforced=160.0 W; nvidia-smi 160.00/160.00 W
+2026-12-16 19:41:32 [odc_powerd 95166] SET 240 W: verified NVML limit=enforced=240.0 W; nvidia-smi 240.00/240.00 W
+2026-12-16 19:44:17 [odc_powerd 95166] SET 170 W: verified NVML limit=enforced=170.0 W; nvidia-smi 170.00/170.00 W
+2026-12-16 19:47:14 [odc_powerd 95166] SET 190 W: verified NVML limit=enforced=190.0 W; nvidia-smi 190.00/190.00 W
+2026-12-16 19:50:03 [odc_powerd 95166] SET 180 W: verified NVML limit=enforced=180.0 W; nvidia-smi 180.00/180.00 W
+2026-12-16 19:52:55 [odc_powerd 95166] SET 250 W: verified NVML limit=enforced=250.0 W; nvidia-smi 250.00/250.00 W
+2026-12-16 19:55:42 [odc_powerd 95166] SET 200 W: verified NVML limit=enforced=200.0 W; nvidia-smi 200.00/200.00 W
+2026-12-16 19:58:29 [odc_powerd 95166] SET 210 W: verified NVML limit=enforced=210.0 W; nvidia-smi 210.00/210.00 W
+2026-12-16 20:01:14 [odc_powerd 95166] SET 230 W: verified NVML limit=enforced=230.0 W; nvidia-smi 230.00/230.00 W
+2026-12-16 20:03:58 [odc_powerd 95166] SET 240 W: verified NVML limit=enforced=240.0 W; nvidia-smi 240.00/240.00 W
+2026-12-16 20:06:44 [odc_powerd 95166] SET 220 W: verified NVML limit=enforced=220.0 W; nvidia-smi 220.00/220.00 W
+2026-12-16 20:09:29 [odc_powerd 95166] SET 160 W: verified NVML limit=enforced=160.0 W; nvidia-smi 160.00/160.00 W
+2026-12-16 20:12:34 [odc_powerd 95166] SET 150 W: verified NVML limit=enforced=150.0 W; nvidia-smi 150.00/150.00 W
+2026-12-16 20:15:16 [odc_powerd 95166] RESTORED original limit (client request): verified NVML limit=enforced=250.0 W; nvidia-smi 250.00/250.00 W
+2026-12-16 20:19:16 [odc_powerd 95166] RESTORED original limit (client request): verified NVML limit=enforced=250.0 W; nvidia-smi 250.00/250.00 W
+2026-12-16 20:19:16 [odc_powerd 95166] RESTORED original limit (client shutdown): verified NVML limit=enforced=250.0 W; nvidia-smi 250.00/250.00 W
+2026-12-16 20:19:16 [odc_powerd 95166] stopping: client shutdown
+2026-12-16 20:19:16 [odc_powerd 95166] final limit check: limit=250.0 W enforced=250.0 W original=250.0 W -> OK

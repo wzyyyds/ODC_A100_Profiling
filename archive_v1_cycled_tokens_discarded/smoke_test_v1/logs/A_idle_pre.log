@@ -1,0 +1,4 @@
+
+==== 2026-12-16 15:06:15 /home/zwang266/miniconda3/envs/neo/bin/python scripts/benchmark.py idle --out /home/zwang266/ODC_A100_Profiling/smoke_test/data/raw/runs/A_idle_pre --run-id A_idle_pre --duration 15 --settle 0 --config /home/zwang266/ODC_A100_Profiling/config.yaml
+
+==== 2026-12-16 15:06:30 /home/zwang266/miniconda3/envs/neo/bin/python scripts/benchmark.py idle --out /home/zwang266/ODC_A100_Profiling/smoke_test/data/raw/runs/A_idle_pre --run-id A_idle_pre --duration 15 --settle 0 --config /home/zwang266/ODC_A100_Profiling/config.yaml

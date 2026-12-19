@@ -1,0 +1,85 @@
+{
+  "started": "2026-12-16 17:29:20",
+  "checks": [
+    {
+      "check": "no foreign GPU process",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "set 200 W verified (helper NVML + nvidia-smi + user NVML)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "limit 200 W held for 45 s with NO CUDA context (persistence mode disabled test)",
+      "pass": true,
+      "detail": "0/45 mismatching 1-s reads"
+    },
+    {
+      "check": "short training at 200 W: enforced limit in every telemetry sample",
+      "pass": true,
+      "detail": "0/93 mismatches; step 308.6 ms; P 197.8 W; SM 1113 MHz (preflight only, NOT experiment data)"
+    },
+    {
+      "check": "limit 200 W held for 30 s after the CUDA process exited",
+      "pass": true,
+      "detail": "0/30 mismatching 1-s reads"
+    },
+    {
+      "check": "set 150 W verified",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "short training at 150 W: enforced limit in every telemetry sample",
+      "pass": true,
+      "detail": "0/118 mismatches; step 392.7 ms; P 148.5 W; SM 805 MHz (preflight only, NOT experiment data)"
+    },
+    {
+      "check": "helper auto-restores original limit after heartbeat loss",
+      "pass": true,
+      "detail": "after 88 s; reason=heartbeat timeout (90 s)"
+    },
+    {
+      "check": "explicit restore verified",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "no enforced-limit drift reported by helper",
+      "pass": true,
+      "detail": "drift_count=0"
+    },
+    {
+      "check": "final restore to original limit",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "step_time_s_preflight": {
+    "200": 0.308551236900045,
+    "150": 0.39274288289998366,
+    "250": 0.2884
+  },
+  "runtime_estimate_h": {
+    "from preflight step times": [
+      2.829521458277852,
+      3.7461881249445192
+    ],
+    "no slowdown (lower bound)": [
+      2.657111111111114,
+      3.573777777777782
+    ],
+    "throughput proportional to limit": [
+      3.041647874431355,
+      3.958314541098022
+    ],
+    "stress: r(150) = 0.5 r(250), linear": [
+      3.213275231376238,
+      4.129941898042905
+    ]
+  },
+  "all_pass": true,
+  "finished": "2026-12-16 17:33:11"
+}

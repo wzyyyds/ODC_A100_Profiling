@@ -1,0 +1,4 @@
+
+==== 2026-12-16 17:30:05 /home/zwang266/miniconda3/envs/neo/bin/python scripts/benchmark.py train --out /mnt/data/zwang266/ODC_A100_Profiling/phase2_power_sweep/logs/preflight/train_200W --run-id preflight_200 --experiment preflight --requested-w 200 --config /mnt/data/zwang266/ODC_A100_Profiling/phase2_power_sweep/configs/config.yaml --warmup-steps 10 --warmup-min-seconds 0 --measure-steps 30 --measure-min-seconds 0
+
+==== 2026-12-16 17:31:07 /home/zwang266/miniconda3/envs/neo/bin/python scripts/benchmark.py train --out /mnt/data/zwang266/ODC_A100_Profiling/phase2_power_sweep/logs/preflight/train_150W --run-id preflight_150 --experiment preflight --requested-w 150 --config /mnt/data/zwang266/ODC_A100_Profiling/phase2_power_sweep/configs/config.yaml --warmup-steps 10 --warmup-min-seconds 0 --measure-steps 30 --measure-min-seconds 0

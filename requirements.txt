@@ -1,0 +1,6 @@
+torch>=2.0  # provided by the existing 'neo' conda env (not modified)
+numpy
+scipy
+matplotlib
+pyyaml       # installed locally into ./.pylibs
+nvidia-ml-py # installed locally into ./.pylibs

@@ -1,0 +1,148 @@
+==== Wed Dec 16 05:29:08 PM EST 2026 run_sweep.sh auto
+Waiting for odc_powerd (max 15 min) ...
+2026-12-16 17:29:18,833 INFO Control-variable check vs phase 1: identical model/training/MBS/warm-up rule (model.py sha256 equal: True)
+2026-12-16 17:29:20,484 INFO Helper OK: pid 95166, original limit 250.0 W, persistence_mode=0, 8.0 h left, sha256 857886e323dc3a29c55f6c7f26cc39a9519e9a2c39820261b3b19efa5d40b9dc
+2026-12-16 17:29:20,485 INFO PREFLIGHT PASS: no foreign GPU process 
+2026-12-16 17:29:20,791 INFO Power limit 200 W applied; helper: verified NVML limit=enforced=200.0 W; nvidia-smi 200.00/200.00 W; user NVML: limit=200.0 enforced=200.0
+2026-12-16 17:29:20,792 INFO PREFLIGHT PASS: set 200 W verified (helper NVML + nvidia-smi + user NVML) 
+2026-12-16 17:30:05,809 INFO PREFLIGHT PASS: limit 200 W held for 45 s with NO CUDA context (persistence mode disabled test) 0/45 mismatching 1-s reads
+2026-12-16 17:30:37,522 INFO PREFLIGHT PASS: short training at 200 W: enforced limit in every telemetry sample 0/93 mismatches; step 308.6 ms; P 197.8 W; SM 1113 MHz (preflight only, NOT experiment data)
+2026-12-16 17:31:07,536 INFO PREFLIGHT PASS: limit 200 W held for 30 s after the CUDA process exited 0/30 mismatching 1-s reads
+2026-12-16 17:31:07,850 INFO Power limit 150 W applied; helper: verified NVML limit=enforced=150.0 W; nvidia-smi 150.00/150.00 W; user NVML: limit=150.0 enforced=150.0
+2026-12-16 17:31:07,850 INFO PREFLIGHT PASS: set 150 W verified 
+2026-12-16 17:31:43,076 INFO PREFLIGHT PASS: short training at 150 W: enforced limit in every telemetry sample 0/118 mismatches; step 392.7 ms; P 148.5 W; SM 805 MHz (preflight only, NOT experiment data)
+2026-12-16 17:31:43,078 INFO Heartbeat-loss test: pausing heartbeats (helper timeout 90 s)
+2026-12-16 17:33:11,218 INFO PREFLIGHT PASS: helper auto-restores original limit after heartbeat loss after 88 s; reason=heartbeat timeout (90 s)
+2026-12-16 17:33:11,532 INFO Power limit 160 W applied; helper: verified NVML limit=enforced=160.0 W; nvidia-smi 160.00/160.00 W; user NVML: limit=160.0 enforced=160.0
+2026-12-16 17:33:11,821 INFO Restore (preflight explicit restore): helper_ok=True, user NVML limit=250.0 enforced=250.0, original=250.0 -> VERIFIED
+2026-12-16 17:33:11,821 INFO PREFLIGHT PASS: explicit restore verified 
+2026-12-16 17:33:11,822 INFO PREFLIGHT PASS: no enforced-limit drift reported by helper drift_count=0
+2026-12-16 17:33:11,859 INFO Restore (preflight end): helper_ok=True, user NVML limit=250.0 enforced=250.0, original=250.0 -> VERIFIED
+2026-12-16 17:33:11,859 INFO PREFLIGHT PASS: final restore to original limit 
+2026-12-16 17:33:11,862 INFO PREFLIGHT ALL PASS; report: /mnt/data/zwang266/ODC_A100_Profiling/phase2_power_sweep/logs/preflight/preflight_report.json
+2026-12-16 17:33:11,862 INFO   estimated full-sweep runtime [from preflight step times]: 2.8-3.7 h
+2026-12-16 17:33:11,862 INFO   estimated full-sweep runtime [no slowdown (lower bound)]: 2.7-3.6 h
+2026-12-16 17:33:11,862 INFO   estimated full-sweep runtime [throughput proportional to limit]: 3.0-4.0 h
+2026-12-16 17:33:11,862 INFO   estimated full-sweep runtime [stress: r(150) = 0.5 r(250), linear]: 3.2-4.1 h
+==== Wed Dec 16 05:33:12 PM EST 2026 orchestrator --mode preflight exit rc=0
+2026-12-16 17:33:12,455 INFO Control-variable check vs phase 1: identical model/training/MBS/warm-up rule (model.py sha256 equal: True)
+2026-12-16 17:33:14,126 INFO Helper OK: pid 95166, original limit 250.0 W, persistence_mode=0, 7.9 h left, sha256 857886e323dc3a29c55f6c7f26cc39a9519e9a2c39820261b3b19efa5d40b9dc
+2026-12-16 17:35:44,416 INFO A_idle_pre: valid=True counter-power=31.00 W ()
+2026-12-16 17:38:25,524 INFO A_ctxidle_pre: valid=True counter-power=32.91 W ()
+2026-12-16 17:38:55,843 INFO Power limit 190 W applied; helper: verified NVML limit=enforced=190.0 W; nvidia-smi 190.00/190.00 W; user NVML: limit=190.0 enforced=190.0
+2026-12-16 17:41:13,405 INFO Run B_power_sweep_p190_mbs4_r1 (block 1, seq 1) rc=0 valid=True P_lim=190 thr=12914 tok/s P=188.4 W E=0.01459 J/tok T_start=41 SM=1070 MHz 
+2026-12-16 17:41:43,732 INFO Power limit 220 W applied; helper: verified NVML limit=enforced=220.0 W; nvidia-smi 220.00/220.00 W; user NVML: limit=220.0 enforced=220.0
+2026-12-16 17:43:56,842 INFO Run B_power_sweep_p220_mbs4_r1 (block 1, seq 2) rc=0 valid=True P_lim=220 thr=13675 tok/s P=218.0 W E=0.01594 J/tok T_start=49 SM=1157 MHz 
+2026-12-16 17:44:27,160 INFO Power limit 230 W applied; helper: verified NVML limit=enforced=230.0 W; nvidia-smi 230.00/230.00 W; user NVML: limit=230.0 enforced=230.0
+2026-12-16 17:46:38,214 INFO Run B_power_sweep_p230_mbs4_r1 (block 1, seq 3) rc=0 valid=True P_lim=230 thr=13868 tok/s P=227.3 W E=0.01639 J/tok T_start=51 SM=1189 MHz 
+2026-12-16 17:47:10,531 INFO Power limit 250 W applied; helper: verified NVML limit=enforced=250.0 W; nvidia-smi 250.00/250.00 W; user NVML: limit=250.0 enforced=250.0
+2026-12-16 17:49:20,435 INFO Run B_power_sweep_p250_mbs4_r1 (block 1, seq 4) rc=0 valid=True P_lim=250 thr=14213 tok/s P=246.3 W E=0.01733 J/tok T_start=53 SM=1235 MHz 
+2026-12-16 17:49:54,750 INFO Power limit 180 W applied; helper: verified NVML limit=enforced=180.0 W; nvidia-smi 180.00/180.00 W; user NVML: limit=180.0 enforced=180.0
+2026-12-16 17:52:15,367 INFO Run B_power_sweep_p180_mbs4_r1 (block 1, seq 5) rc=0 valid=True P_lim=180 thr=12480 tok/s P=178.2 W E=0.01428 J/tok T_start=46 SM=1018 MHz 
+2026-12-16 17:52:45,686 INFO Power limit 170 W applied; helper: verified NVML limit=enforced=170.0 W; nvidia-smi 170.00/170.00 W; user NVML: limit=170.0 enforced=170.0
+2026-12-16 17:55:11,609 INFO Run B_power_sweep_p170_mbs4_r1 (block 1, seq 6) rc=0 valid=True P_lim=170 thr=11873 tok/s P=168.5 W E=0.01419 J/tok T_start=44 SM=942 MHz 
+2026-12-16 17:55:41,926 INFO Power limit 150 W applied; helper: verified NVML limit=enforced=150.0 W; nvidia-smi 150.00/150.00 W; user NVML: limit=150.0 enforced=150.0
+2026-12-16 17:58:22,672 INFO Run B_power_sweep_p150_mbs4_r1 (block 1, seq 7) rc=0 valid=True P_lim=150 thr=10382 tok/s P=148.6 W E=0.01431 J/tok T_start=42 SM=797 MHz 
+2026-12-16 17:58:52,994 INFO Power limit 210 W applied; helper: verified NVML limit=enforced=210.0 W; nvidia-smi 210.00/210.00 W; user NVML: limit=210.0 enforced=210.0
+2026-12-16 18:01:06,701 INFO Run B_power_sweep_p210_mbs4_r1 (block 1, seq 8) rc=0 valid=True P_lim=210 thr=13452 tok/s P=208.2 W E=0.01547 J/tok T_start=46 SM=1137 MHz 
+2026-12-16 18:01:37,021 INFO Power limit 200 W applied; helper: verified NVML limit=enforced=200.0 W; nvidia-smi 200.00/200.00 W; user NVML: limit=200.0 enforced=200.0
+2026-12-16 18:03:52,928 INFO Run B_power_sweep_p200_mbs4_r1 (block 1, seq 9) rc=0 valid=True P_lim=200 thr=13187 tok/s P=197.9 W E=0.01501 J/tok T_start=48 SM=1106 MHz 
+2026-12-16 18:04:23,247 INFO Power limit 240 W applied; helper: verified NVML limit=enforced=240.0 W; nvidia-smi 240.00/240.00 W; user NVML: limit=240.0 enforced=240.0
+2026-12-16 18:06:33,097 INFO Run B_power_sweep_p240_mbs4_r1 (block 1, seq 10) rc=0 valid=True P_lim=240 thr=14042 tok/s P=237.1 W E=0.01689 J/tok T_start=52 SM=1212 MHz 
+2026-12-16 18:07:07,415 INFO Power limit 160 W applied; helper: verified NVML limit=enforced=160.0 W; nvidia-smi 160.00/160.00 W; user NVML: limit=160.0 enforced=160.0
+2026-12-16 18:09:40,798 INFO Run B_power_sweep_p160_mbs4_r1 (block 1, seq 11) rc=0 valid=True P_lim=160 thr=11094 tok/s P=158.6 W E=0.01429 J/tok T_start=44 SM=868 MHz 
+2026-12-16 18:10:10,859 INFO Power limit 160 W applied; helper: verified NVML limit=enforced=160.0 W; nvidia-smi 160.00/160.00 W; user NVML: limit=160.0 enforced=160.0
+2026-12-16 18:12:44,646 INFO Run B_power_sweep_p160_mbs4_r2 (block 2, seq 12) rc=0 valid=True P_lim=160 thr=11129 tok/s P=158.7 W E=0.01426 J/tok T_start=43 SM=873 MHz 
+2026-12-16 18:13:14,961 INFO Power limit 250 W applied; helper: verified NVML limit=enforced=250.0 W; nvidia-smi 250.00/250.00 W; user NVML: limit=250.0 enforced=250.0
+2026-12-16 18:15:23,909 INFO Run B_power_sweep_p250_mbs4_r2 (block 2, seq 13) rc=0 valid=True P_lim=250 thr=14221 tok/s P=246.1 W E=0.01730 J/tok T_start=51 SM=1236 MHz 
+2026-12-16 18:15:58,224 INFO Power limit 200 W applied; helper: verified NVML limit=enforced=200.0 W; nvidia-smi 200.00/200.00 W; user NVML: limit=200.0 enforced=200.0
+2026-12-16 18:18:14,082 INFO Run B_power_sweep_p200_mbs4_r2 (block 2, seq 14) rc=0 valid=True P_lim=200 thr=13178 tok/s P=197.9 W E=0.01502 J/tok T_start=49 SM=1105 MHz 
+2026-12-16 18:18:44,403 INFO Power limit 220 W applied; helper: verified NVML limit=enforced=220.0 W; nvidia-smi 220.00/220.00 W; user NVML: limit=220.0 enforced=220.0
+2026-12-16 18:20:56,808 INFO Run B_power_sweep_p220_mbs4_r2 (block 2, seq 15) rc=0 valid=True P_lim=220 thr=13666 tok/s P=217.7 W E=0.01593 J/tok T_start=50 SM=1152 MHz 
+2026-12-16 18:21:29,127 INFO Power limit 180 W applied; helper: verified NVML limit=enforced=180.0 W; nvidia-smi 180.00/180.00 W; user NVML: limit=180.0 enforced=180.0
+2026-12-16 18:23:49,692 INFO Run B_power_sweep_p180_mbs4_r2 (block 2, seq 16) rc=0 valid=True P_lim=180 thr=12469 tok/s P=178.3 W E=0.01430 J/tok T_start=47 SM=1016 MHz 
+2026-12-16 18:24:20,010 INFO Power limit 170 W applied; helper: verified NVML limit=enforced=170.0 W; nvidia-smi 170.00/170.00 W; user NVML: limit=170.0 enforced=170.0
+2026-12-16 18:26:45,829 INFO Run B_power_sweep_p170_mbs4_r2 (block 2, seq 17) rc=0 valid=True P_lim=170 thr=11876 tok/s P=168.4 W E=0.01418 J/tok T_start=45 SM=943 MHz 
+2026-12-16 18:27:16,153 INFO Power limit 240 W applied; helper: verified NVML limit=enforced=240.0 W; nvidia-smi 240.00/240.00 W; user NVML: limit=240.0 enforced=240.0
+2026-12-16 18:29:25,953 INFO Run B_power_sweep_p240_mbs4_r2 (block 2, seq 18) rc=0 valid=True P_lim=240 thr=14052 tok/s P=237.1 W E=0.01687 J/tok T_start=50 SM=1215 MHz 
+2026-12-16 18:30:00,267 INFO Power limit 230 W applied; helper: verified NVML limit=enforced=230.0 W; nvidia-smi 230.00/230.00 W; user NVML: limit=230.0 enforced=230.0
+2026-12-16 18:32:11,197 INFO Run B_power_sweep_p230_mbs4_r2 (block 2, seq 19) rc=0 valid=True P_lim=230 thr=13869 tok/s P=227.3 W E=0.01639 J/tok T_start=51 SM=1189 MHz 
+2026-12-16 18:32:43,518 INFO Power limit 190 W applied; helper: verified NVML limit=enforced=190.0 W; nvidia-smi 190.00/190.00 W; user NVML: limit=190.0 enforced=190.0
+2026-12-16 18:35:01,182 INFO Run B_power_sweep_p190_mbs4_r2 (block 2, seq 20) rc=0 valid=True P_lim=190 thr=12887 tok/s P=188.3 W E=0.01462 J/tok T_start=47 SM=1067 MHz 
+2026-12-16 18:35:31,509 INFO Power limit 150 W applied; helper: verified NVML limit=enforced=150.0 W; nvidia-smi 150.00/150.00 W; user NVML: limit=150.0 enforced=150.0
+2026-12-16 18:38:12,406 INFO Run B_power_sweep_p150_mbs4_r2 (block 2, seq 21) rc=0 valid=True P_lim=150 thr=10369 tok/s P=148.6 W E=0.01433 J/tok T_start=44 SM=798 MHz 
+2026-12-16 18:38:42,726 INFO Power limit 210 W applied; helper: verified NVML limit=enforced=210.0 W; nvidia-smi 210.00/210.00 W; user NVML: limit=210.0 enforced=210.0
+2026-12-16 18:40:56,531 INFO Run B_power_sweep_p210_mbs4_r2 (block 2, seq 22) rc=0 valid=True P_lim=210 thr=13448 tok/s P=207.8 W E=0.01545 J/tok T_start=46 SM=1137 MHz 
+2026-12-16 18:41:26,846 INFO Power limit 170 W applied; helper: verified NVML limit=enforced=170.0 W; nvidia-smi 170.00/170.00 W; user NVML: limit=170.0 enforced=170.0
+2026-12-16 18:43:53,072 INFO Run B_power_sweep_p170_mbs4_r3 (block 3, seq 23) rc=0 valid=True P_lim=170 thr=11834 tok/s P=168.7 W E=0.01425 J/tok T_start=45 SM=940 MHz 
+2026-12-16 18:44:23,394 INFO Power limit 180 W applied; helper: verified NVML limit=enforced=180.0 W; nvidia-smi 180.00/180.00 W; user NVML: limit=180.0 enforced=180.0
+2026-12-16 18:46:44,365 INFO Run B_power_sweep_p180_mbs4_r3 (block 3, seq 24) rc=0 valid=True P_lim=180 thr=12451 tok/s P=178.2 W E=0.01431 J/tok T_start=45 SM=1015 MHz 
+2026-12-16 18:47:14,698 INFO Power limit 150 W applied; helper: verified NVML limit=enforced=150.0 W; nvidia-smi 150.00/150.00 W; user NVML: limit=150.0 enforced=150.0
+2026-12-16 18:49:55,249 INFO Run B_power_sweep_p150_mbs4_r3 (block 3, seq 25) rc=0 valid=True P_lim=150 thr=10379 tok/s P=148.5 W E=0.01431 J/tok T_start=42 SM=798 MHz 
+2026-12-16 18:50:25,576 INFO Power limit 220 W applied; helper: verified NVML limit=enforced=220.0 W; nvidia-smi 220.00/220.00 W; user NVML: limit=220.0 enforced=220.0
+2026-12-16 18:52:38,631 INFO Run B_power_sweep_p220_mbs4_r3 (block 3, seq 26) rc=0 valid=True P_lim=220 thr=13679 tok/s P=217.9 W E=0.01593 J/tok T_start=47 SM=1174 MHz 
+2026-12-16 18:53:08,980 INFO Power limit 210 W applied; helper: verified NVML limit=enforced=210.0 W; nvidia-smi 210.00/210.00 W; user NVML: limit=210.0 enforced=210.0
+2026-12-16 18:55:24,044 INFO Run B_power_sweep_p210_mbs4_r3 (block 3, seq 27) rc=0 valid=True P_lim=210 thr=13433 tok/s P=208.3 W E=0.01551 J/tok T_start=49 SM=1134 MHz 
+2026-12-16 18:55:54,367 INFO Power limit 160 W applied; helper: verified NVML limit=enforced=160.0 W; nvidia-smi 160.00/160.00 W; user NVML: limit=160.0 enforced=160.0
+2026-12-16 18:58:28,911 INFO Run B_power_sweep_p160_mbs4_r3 (block 3, seq 28) rc=0 valid=True P_lim=160 thr=11112 tok/s P=158.5 W E=0.01427 J/tok T_start=45 SM=871 MHz 
+2026-12-16 18:58:59,234 INFO Power limit 190 W applied; helper: verified NVML limit=enforced=190.0 W; nvidia-smi 190.00/190.00 W; user NVML: limit=190.0 enforced=190.0
+2026-12-16 19:01:18,151 INFO Run B_power_sweep_p190_mbs4_r3 (block 3, seq 29) rc=0 valid=True P_lim=190 thr=12902 tok/s P=188.2 W E=0.01459 J/tok T_start=46 SM=1070 MHz 
+2026-12-16 19:01:48,472 INFO Power limit 250 W applied; helper: verified NVML limit=enforced=250.0 W; nvidia-smi 250.00/250.00 W; user NVML: limit=250.0 enforced=250.0
+2026-12-16 19:03:58,627 INFO Run B_power_sweep_p250_mbs4_r3 (block 3, seq 30) rc=0 valid=True P_lim=250 thr=14217 tok/s P=246.5 W E=0.01733 J/tok T_start=51 SM=1235 MHz 
+2026-12-16 19:04:34,948 INFO Power limit 230 W applied; helper: verified NVML limit=enforced=230.0 W; nvidia-smi 230.00/230.00 W; user NVML: limit=230.0 enforced=230.0
+2026-12-16 19:06:45,697 INFO Run B_power_sweep_p230_mbs4_r3 (block 3, seq 31) rc=0 valid=True P_lim=230 thr=13863 tok/s P=227.2 W E=0.01639 J/tok T_start=52 SM=1188 MHz 
+2026-12-16 19:07:20,020 INFO Power limit 200 W applied; helper: verified NVML limit=enforced=200.0 W; nvidia-smi 200.00/200.00 W; user NVML: limit=200.0 enforced=200.0
+2026-12-16 19:09:36,780 INFO Run B_power_sweep_p200_mbs4_r3 (block 3, seq 32) rc=0 valid=True P_lim=200 thr=13186 tok/s P=198.0 W E=0.01502 J/tok T_start=47 SM=1104 MHz 
+2026-12-16 19:10:07,096 INFO Power limit 240 W applied; helper: verified NVML limit=enforced=240.0 W; nvidia-smi 240.00/240.00 W; user NVML: limit=240.0 enforced=240.0
+2026-12-16 19:12:18,056 INFO Run B_power_sweep_p240_mbs4_r3 (block 3, seq 33) rc=0 valid=True P_lim=240 thr=14047 tok/s P=237.0 W E=0.01687 J/tok T_start=50 SM=1213 MHz 
+2026-12-16 19:12:52,379 INFO Power limit 200 W applied; helper: verified NVML limit=enforced=200.0 W; nvidia-smi 200.00/200.00 W; user NVML: limit=200.0 enforced=200.0
+2026-12-16 19:15:08,550 INFO Run B_power_sweep_p200_mbs4_r4 (block 4, seq 34) rc=0 valid=True P_lim=200 thr=13188 tok/s P=198.0 W E=0.01501 J/tok T_start=48 SM=1106 MHz 
+2026-12-16 19:15:38,868 INFO Power limit 220 W applied; helper: verified NVML limit=enforced=220.0 W; nvidia-smi 220.00/220.00 W; user NVML: limit=220.0 enforced=220.0
+2026-12-16 19:17:52,329 INFO Run B_power_sweep_p220_mbs4_r4 (block 4, seq 35) rc=0 valid=True P_lim=220 thr=13667 tok/s P=218.1 W E=0.01596 J/tok T_start=50 SM=1144 MHz 
+2026-12-16 19:18:22,653 INFO Power limit 150 W applied; helper: verified NVML limit=enforced=150.0 W; nvidia-smi 150.00/150.00 W; user NVML: limit=150.0 enforced=150.0
+2026-12-16 19:21:04,398 INFO Run B_power_sweep_p150_mbs4_r4 (block 4, seq 36) rc=0 valid=True P_lim=150 thr=10365 tok/s P=148.6 W E=0.01434 J/tok T_start=44 SM=798 MHz 
+2026-12-16 19:21:34,721 INFO Power limit 210 W applied; helper: verified NVML limit=enforced=210.0 W; nvidia-smi 210.00/210.00 W; user NVML: limit=210.0 enforced=210.0
+2026-12-16 19:23:49,880 INFO Run B_power_sweep_p210_mbs4_r4 (block 4, seq 37) rc=0 valid=True P_lim=210 thr=13453 tok/s P=207.8 W E=0.01545 J/tok T_start=48 SM=1137 MHz 
+2026-12-16 19:24:20,200 INFO Power limit 190 W applied; helper: verified NVML limit=enforced=190.0 W; nvidia-smi 190.00/190.00 W; user NVML: limit=190.0 enforced=190.0
+2026-12-16 19:26:38,961 INFO Run B_power_sweep_p190_mbs4_r4 (block 4, seq 38) rc=0 valid=True P_lim=190 thr=12889 tok/s P=188.3 W E=0.01461 J/tok T_start=47 SM=1068 MHz 
+2026-12-16 19:27:09,280 INFO Power limit 180 W applied; helper: verified NVML limit=enforced=180.0 W; nvidia-smi 180.00/180.00 W; user NVML: limit=180.0 enforced=180.0
+2026-12-16 19:29:30,903 INFO Run B_power_sweep_p180_mbs4_r4 (block 4, seq 39) rc=0 valid=True P_lim=180 thr=12469 tok/s P=178.3 W E=0.01430 J/tok T_start=45 SM=1016 MHz 
+2026-12-16 19:30:01,218 INFO Power limit 170 W applied; helper: verified NVML limit=enforced=170.0 W; nvidia-smi 170.00/170.00 W; user NVML: limit=170.0 enforced=170.0
+2026-12-16 19:32:27,996 INFO Run B_power_sweep_p170_mbs4_r4 (block 4, seq 40) rc=0 valid=True P_lim=170 thr=11858 tok/s P=168.5 W E=0.01421 J/tok T_start=44 SM=943 MHz 
+2026-12-16 19:32:58,325 INFO Power limit 250 W applied; helper: verified NVML limit=enforced=250.0 W; nvidia-smi 250.00/250.00 W; user NVML: limit=250.0 enforced=250.0
+2026-12-16 19:35:08,580 INFO Run B_power_sweep_p250_mbs4_r4 (block 4, seq 41) rc=0 valid=True P_lim=250 thr=14221 tok/s P=245.8 W E=0.01729 J/tok T_start=50 SM=1237 MHz 
+2026-12-16 19:35:40,903 INFO Power limit 230 W applied; helper: verified NVML limit=enforced=230.0 W; nvidia-smi 230.00/230.00 W; user NVML: limit=230.0 enforced=230.0
+2026-12-16 19:37:53,458 INFO Run B_power_sweep_p230_mbs4_r4 (block 4, seq 42) rc=0 valid=True P_lim=230 thr=13867 tok/s P=227.6 W E=0.01641 J/tok T_start=50 SM=1189 MHz 
+2026-12-16 19:38:27,783 INFO Power limit 160 W applied; helper: verified NVML limit=enforced=160.0 W; nvidia-smi 160.00/160.00 W; user NVML: limit=160.0 enforced=160.0
+2026-12-16 19:41:02,016 INFO Run B_power_sweep_p160_mbs4_r4 (block 4, seq 43) rc=0 valid=True P_lim=160 thr=11108 tok/s P=158.7 W E=0.01429 J/tok T_start=44 SM=870 MHz 
+2026-12-16 19:41:32,334 INFO Power limit 240 W applied; helper: verified NVML limit=enforced=240.0 W; nvidia-smi 240.00/240.00 W; user NVML: limit=240.0 enforced=240.0
+2026-12-16 19:43:43,288 INFO Run B_power_sweep_p240_mbs4_r4 (block 4, seq 44) rc=0 valid=True P_lim=240 thr=14047 tok/s P=236.8 W E=0.01686 J/tok T_start=50 SM=1213 MHz 
+2026-12-16 19:44:17,607 INFO Power limit 170 W applied; helper: verified NVML limit=enforced=170.0 W; nvidia-smi 170.00/170.00 W; user NVML: limit=170.0 enforced=170.0
+2026-12-16 19:46:44,483 INFO Run B_power_sweep_p170_mbs4_r5 (block 5, seq 45) rc=0 valid=True P_lim=170 thr=11892 tok/s P=168.4 W E=0.01416 J/tok T_start=46 SM=945 MHz 
+2026-12-16 19:47:14,800 INFO Power limit 190 W applied; helper: verified NVML limit=enforced=190.0 W; nvidia-smi 190.00/190.00 W; user NVML: limit=190.0 enforced=190.0
+2026-12-16 19:49:33,562 INFO Run B_power_sweep_p190_mbs4_r5 (block 5, seq 46) rc=0 valid=True P_lim=190 thr=12903 tok/s P=188.2 W E=0.01459 J/tok T_start=46 SM=1070 MHz 
+2026-12-16 19:50:03,889 INFO Power limit 180 W applied; helper: verified NVML limit=enforced=180.0 W; nvidia-smi 180.00/180.00 W; user NVML: limit=180.0 enforced=180.0
+2026-12-16 19:52:25,569 INFO Run B_power_sweep_p180_mbs4_r5 (block 5, seq 47) rc=0 valid=True P_lim=180 thr=12484 tok/s P=178.4 W E=0.01429 J/tok T_start=45 SM=1018 MHz 
+2026-12-16 19:52:55,896 INFO Power limit 250 W applied; helper: verified NVML limit=enforced=250.0 W; nvidia-smi 250.00/250.00 W; user NVML: limit=250.0 enforced=250.0
+2026-12-16 19:55:06,043 INFO Run B_power_sweep_p250_mbs4_r5 (block 5, seq 48) rc=0 valid=True P_lim=250 thr=14221 tok/s P=246.1 W E=0.01730 J/tok T_start=50 SM=1237 MHz 
+2026-12-16 19:55:42,364 INFO Power limit 200 W applied; helper: verified NVML limit=enforced=200.0 W; nvidia-smi 200.00/200.00 W; user NVML: limit=200.0 enforced=200.0
+2026-12-16 19:57:59,221 INFO Run B_power_sweep_p200_mbs4_r5 (block 5, seq 49) rc=0 valid=True P_lim=200 thr=13181 tok/s P=198.1 W E=0.01502 J/tok T_start=47 SM=1104 MHz 
+2026-12-16 19:58:29,536 INFO Power limit 210 W applied; helper: verified NVML limit=enforced=210.0 W; nvidia-smi 210.00/210.00 W; user NVML: limit=210.0 enforced=210.0
+2026-12-16 20:00:44,495 INFO Run B_power_sweep_p210_mbs4_r5 (block 5, seq 50) rc=0 valid=True P_lim=210 thr=13439 tok/s P=207.5 W E=0.01544 J/tok T_start=48 SM=1135 MHz 
+2026-12-16 20:01:14,815 INFO Power limit 230 W applied; helper: verified NVML limit=enforced=230.0 W; nvidia-smi 230.00/230.00 W; user NVML: limit=230.0 enforced=230.0
+2026-12-16 20:03:26,370 INFO Run B_power_sweep_p230_mbs4_r5 (block 5, seq 51) rc=0 valid=True P_lim=230 thr=13867 tok/s P=227.3 W E=0.01640 J/tok T_start=50 SM=1189 MHz 
+2026-12-16 20:03:58,698 INFO Power limit 240 W applied; helper: verified NVML limit=enforced=240.0 W; nvidia-smi 240.00/240.00 W; user NVML: limit=240.0 enforced=240.0
+2026-12-16 20:06:09,852 INFO Run B_power_sweep_p240_mbs4_r5 (block 5, seq 52) rc=0 valid=True P_lim=240 thr=14038 tok/s P=236.7 W E=0.01686 J/tok T_start=51 SM=1212 MHz 
+2026-12-16 20:06:44,182 INFO Power limit 220 W applied; helper: verified NVML limit=enforced=220.0 W; nvidia-smi 220.00/220.00 W; user NVML: limit=220.0 enforced=220.0
+2026-12-16 20:08:57,537 INFO Run B_power_sweep_p220_mbs4_r5 (block 5, seq 53) rc=0 valid=True P_lim=220 thr=13661 tok/s P=217.7 W E=0.01594 J/tok T_start=49 SM=1165 MHz 
+2026-12-16 20:09:29,866 INFO Power limit 160 W applied; helper: verified NVML limit=enforced=160.0 W; nvidia-smi 160.00/160.00 W; user NVML: limit=160.0 enforced=160.0
+2026-12-16 20:12:04,352 INFO Run B_power_sweep_p160_mbs4_r5 (block 5, seq 54) rc=0 valid=True P_lim=160 thr=11115 tok/s P=158.8 W E=0.01429 J/tok T_start=44 SM=869 MHz 
+2026-12-16 20:12:34,681 INFO Power limit 150 W applied; helper: verified NVML limit=enforced=150.0 W; nvidia-smi 150.00/150.00 W; user NVML: limit=150.0 enforced=150.0
+2026-12-16 20:15:16,074 INFO Run B_power_sweep_p150_mbs4_r5 (block 5, seq 55) rc=0 valid=True P_lim=150 thr=10406 tok/s P=148.7 W E=0.01429 J/tok T_start=42 SM=801 MHz 
+2026-12-16 20:15:16,372 INFO Restore (sweep finished): helper_ok=True, user NVML limit=250.0 enforced=250.0, original=250.0 -> VERIFIED
+2026-12-16 20:19:16,786 INFO A_idle_post: valid=True counter-power=31.07 W ()
+2026-12-16 20:19:16,839 INFO Restore (orchestrator exit): helper_ok=True, user NVML limit=250.0 enforced=250.0, original=250.0 -> VERIFIED
+2026-12-16 20:19:16,875 INFO odc_powerd shut down (it restored and verified the original limit itself)
+2026-12-16 20:19:34,895 INFO Finished: COMPLETED (COMPLETED); analysis rc=0 plot rc=0
+==== Wed Dec 16 08:19:35 PM EST 2026 orchestrator --mode full exit rc=0
+250.00 W, 250.00 W

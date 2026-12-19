@@ -1,0 +1,67 @@
+# ODC A100 phase 2: controlled GPU power-limit sweep (MBS = 4).
+# `model` and `training` MUST be identical to phase 1 (../../config.yaml); the orchestrator aborts otherwise.
+gpu_index: 0
+gpu_uuid: GPU-92d9a6cc-5f22-6c2c-6ffd-b1b25e32e5e7
+phase1_root: ..                          # relative to phase2_power_sweep/ ; read-only
+
+model:                                    # == phase 1
+  n_layers: 24
+  d_model: 2048
+  n_heads: 16
+  d_ff: 8192
+  vocab_size: 50257
+  seq_len: 1024
+  tied_embeddings: true
+  dropout: 0.0
+
+training:                                 # == phase 1 (gradient accumulation = 1: optimizer step every micro-batch)
+  dtype: bf16
+  optimizer: adamw
+  lr: 1.0e-4
+  betas: [0.9, 0.95]
+  weight_decay: 0.1
+  grad_clip: 1.0
+  seed: 1234
+  data_seed: 4321
+
+micro_batch_size: 4
+
+measurement:
+  sample_interval_s: 0.1
+  warmup_steps: 50                        # >= 50 steps AND >= warmup_min_seconds (same rule as phase 1)
+  warmup_min_seconds: 20
+  measure_steps: 300                      # EXACTLY 300 optimizer steps per run (identical workload at every limit)
+  measure_min_seconds: 60                 # validity: window must last >= 60 s (300 steps take ~86 s at 250 W)
+  enforced_limit_tolerance_w: 0.5         # every telemetry sample in the window must match the requested limit
+  idle_duration_s: 120
+  idle_settle_s: 30
+  ctx_idle_duration_s: 120                # idle WITH a CUDA context + model/optimizer resident in memory
+  ctx_idle_settle_s: 20
+  settle_after_set_s: 3                   # wait after a verified limit change before launching the run
+
+thermal:
+  start_temp_max_c: 40                    # wait until GPU <= 40 C before each run (phase-1 runs started ~38-42 C)
+  min_cooldown_s: 30                      # same 30 s minimum pause as phase 1
+  max_wait_s: 300                         # proceed after 300 s even if not reached (flagged in the run record)
+
+experiments:
+  power_levels_w: [150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250]
+  blocks: 5                               # randomized complete blocks; each block = all 11 levels, shuffled
+  block_seed: 20261216
+  exclusive_gpu_confirmed: true           # confirmed by the user 2026-12-16: lab permission + exclusive GPU time
+  on_foreign_gpu_process: stop            # restore original limit and stop the sweep (resume later)
+
+analysis:
+  baseline_w: 250
+  peak_bf16_tflops: 312                   # A100 dense BF16 peak (at 1410 MHz boost) for MFU
+  peak_sm_clock_mhz: 1410
+  throughput_loss_budgets_pct: [5, 10, 15, 20]
+  phase1_crossval_tolerance_pct: 1.0      # pre-registered agreement threshold for the 250 W re-measurement
+  bootstrap_resamples: 10000
+  bootstrap_seed: 7
+
+runtime:
+  max_total_hours: 7.5                    # orchestrator budget (helper hard limit default 8 h)
+  run_timeout_s: 1500
+  max_attempts_per_run: 3
+  heartbeat_interval_s: 10                # helper restores the original limit after 90 s without heartbeat
