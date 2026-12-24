@@ -1,6 +1,8 @@
 {
   "config": {
     "gpu_index": 0,
+    "gpu_uuid": "GPU-92d9a6cc-5f22-6c2c-6ffd-b1b25e32e5e7",
+    "phase1_root": "..",
     "model": {
       "n_layers": 24,
       "d_model": 2048,
@@ -24,138 +26,76 @@
       "seed": 1234,
       "data_seed": 4321
     },
-    "memory_test": {
-      "micro_batch_sizes": [
-        1,
-        2,
-        4,
-        8
-      ],
-      "steps": 6,
-      "max_reserved_fraction": 0.8
-    },
+    "micro_batch_size": 4,
     "measurement": {
       "sample_interval_s": 0.1,
       "warmup_steps": 50,
       "warmup_min_seconds": 20,
-      "measure_min_steps": 300,
+      "measure_steps": 300,
       "measure_min_seconds": 60,
-      "cooldown_between_runs_s": 30,
+      "enforced_limit_tolerance_w": 0.5,
       "idle_duration_s": 120,
-      "idle_settle_s": 30
+      "idle_settle_s": 30,
+      "ctx_idle_duration_s": 120,
+      "ctx_idle_settle_s": 20,
+      "settle_after_set_s": 3
+    },
+    "thermal": {
+      "start_temp_max_c": 40,
+      "min_cooldown_s": 30,
+      "max_wait_s": 300
     },
     "experiments": {
-      "repetitions": 5,
-      "exclusive_gpu_confirmed": false,
       "power_levels_w": [
         150,
-        175,
+        160,
+        170,
+        180,
+        190,
         200,
-        225,
+        210,
+        220,
+        230,
+        240,
         250
       ],
-      "batch_scaling": true
+      "blocks": 5,
+      "block_seed": 20261216,
+      "exclusive_gpu_confirmed": true,
+      "on_foreign_gpu_process": "stop"
+    },
+    "analysis": {
+      "baseline_w": 250,
+      "peak_bf16_tflops": 312,
+      "peak_sm_clock_mhz": 1410,
+      "throughput_loss_budgets_pct": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "phase1_crossval_tolerance_pct": 1.0,
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 7
     },
     "runtime": {
-      "max_total_hours": 8.0,
-      "run_timeout_s": 1800,
+      "max_total_hours": 7.5,
+      "run_timeout_s": 1500,
       "max_attempts_per_run": 3,
-      "wait_for_foreign_procs_s": 900
+      "heartbeat_interval_s": 10
     }
   },
-  "config_sha256_12": "55cd148d62f6",
-  "n_params": 1313626112,
+  "config_sha256_12": "b8d84ded1347",
+  "control_variable_check": {
+    "phase1_root": "/mnt/data/zwang266/ODC_A100_Profiling",
+    "identical": true,
+    "differences": [],
+    "phase1_benchmark_sha256": "e605c59b2382bb134f27cc1c1782dbe5e8cfcc3bb5ed1e4788ea5feb148b5d10",
+    "phase1_model_sha256": "4175d1f62052c6ad89b129721e1e44e8f69afc88e63435e196124ec86f50f265",
+    "phase2_model_sha256": "4175d1f62052c6ad89b129721e1e44e8f69afc88e63435e196124ec86f50f265"
+  },
   "selected_micro_batch_size": 4,
-  "feasible_micro_batch_sizes": [
-    1,
-    2,
-    4,
-    8
-  ],
-  "memory_test": {
-    "1": {
-      "mode": "memtest",
-      "mbs": 1,
-      "ok": true,
-      "n_params": 1313626112,
-      "losses": [
-        11.19517707824707,
-        11.238746643066406,
-        11.251468658447266,
-        11.23891830444336,
-        11.200302124023438,
-        11.287247657775879
-      ],
-      "peak_allocated_gib": 19.965945720672607,
-      "peak_reserved_gib": 23.40234375,
-      "total_gib": 39.51995849609375,
-      "reserved_fraction": 0.5921651904647912,
-      "rough_step_s": 0.17479806399993927,
-      "finite": true
-    },
-    "2": {
-      "mode": "memtest",
-      "mbs": 2,
-      "ok": true,
-      "n_params": 1313626112,
-      "losses": [
-        11.188299179077148,
-        11.244477272033691,
-        11.237488746643066,
-        11.230733871459961,
-        11.194503784179688,
-        11.260971069335938
-      ],
-      "peak_allocated_gib": 21.67522382736206,
-      "peak_reserved_gib": 26.26171875,
-      "total_gib": 39.51995849609375,
-      "reserved_fraction": 0.6645178727248859,
-      "rough_step_s": 0.23055572849989403,
-      "finite": true
-    },
-    "4": {
-      "mode": "memtest",
-      "mbs": 4,
-      "ok": true,
-      "n_params": 1313626112,
-      "losses": [
-        11.1937894821167,
-        11.232048034667969,
-        11.251311302185059,
-        11.234014511108398,
-        11.202888488769531,
-        11.225626945495605
-      ],
-      "peak_allocated_gib": 26.23051404953003,
-      "peak_reserved_gib": 26.75,
-      "total_gib": 39.51995849609375,
-      "reserved_fraction": 0.6768731804878803,
-      "rough_step_s": 0.34236121233334416,
-      "finite": true
-    },
-    "8": {
-      "mode": "memtest",
-      "mbs": 8,
-      "ok": true,
-      "n_params": 1313626112,
-      "losses": [
-        11.214406967163086,
-        11.239933967590332,
-        11.254049301147461,
-        11.219379425048828,
-        11.192200660705566,
-        11.191350936889648
-      ],
-      "peak_allocated_gib": 35.333823680877686,
-      "peak_reserved_gib": 36.57421875,
-      "total_gib": 39.51995849609375,
-      "reserved_fraction": 0.9254619726793257,
-      "rough_step_s": 0.557959340833501,
-      "finite": true
-    }
-  },
-  "controlled_power_sweep": false,
-  "power_limit_control_permitted": false,
+  "controlled_power_sweep": true,
   "original_power_limit_w": 250.0,
   "power_limits_w": {
     "min_w": 150.0,
@@ -164,170 +104,596 @@
     "current_w": 250.0,
     "enforced_w": 250.0
   },
-  "tokens_per_step_selected": 4096,
+  "helper_state_at_start": {
+    "version": "1.0",
+    "helper_pid": 95166,
+    "gpu_uuid": "GPU-92d9a6cc-5f22-6c2c-6ffd-b1b25e32e5e7",
+    "gpu_index": 0,
+    "allowed_w": [
+      150,
+      160,
+      170,
+      180,
+      190,
+      200,
+      210,
+      220,
+      230,
+      240,
+      250
+    ],
+    "original_w": 250.0,
+    "target_w": 250.0,
+    "current_limit_w": 250.0,
+    "enforced_limit_w": 250.0,
+    "persistence_mode": 0,
+    "temperature_c": 29,
+    "foreign": [],
+    "heartbeat_age_s": 0.0,
+    "heartbeat_timeout_s": 90.0,
+    "started_unix": 1797460157.0799212,
+    "deadline_unix": 1797488957.0799212,
+    "seconds_left": 28563,
+    "restore_count": 3,
+    "last_restore_reason": "client request",
+    "restore_failures": 0,
+    "drift_count": 0,
+    "n_set": 3,
+    "self_sha256": "857886e323dc3a29c55f6c7f26cc39a9519e9a2c39820261b3b19efa5d40b9dc"
+  },
+  "plan": [
+    {
+      "run_id": "B_power_sweep_p190_mbs4_r1",
+      "experiment": "B_power_sweep",
+      "power_w": 190,
+      "mbs": 4,
+      "rep": 1,
+      "block": 1,
+      "seq": 1
+    },
+    {
+      "run_id": "B_power_sweep_p220_mbs4_r1",
+      "experiment": "B_power_sweep",
+      "power_w": 220,
+      "mbs": 4,
+      "rep": 1,
+      "block": 1,
+      "seq": 2
+    },
+    {
+      "run_id": "B_power_sweep_p230_mbs4_r1",
+      "experiment": "B_power_sweep",
+      "power_w": 230,
+      "mbs": 4,
+      "rep": 1,
+      "block": 1,
+      "seq": 3
+    },
+    {
+      "run_id": "B_power_sweep_p250_mbs4_r1",
+      "experiment": "B_power_sweep",
+      "power_w": 250,
+      "mbs": 4,
+      "rep": 1,
+      "block": 1,
+      "seq": 4
+    },
+    {
+      "run_id": "B_power_sweep_p180_mbs4_r1",
+      "experiment": "B_power_sweep",
+      "power_w": 180,
+      "mbs": 4,
+      "rep": 1,
+      "block": 1,
+      "seq": 5
+    },
+    {
+      "run_id": "B_power_sweep_p170_mbs4_r1",
+      "experiment": "B_power_sweep",
+      "power_w": 170,
+      "mbs": 4,
+      "rep": 1,
+      "block": 1,
+      "seq": 6
+    },
+    {
+      "run_id": "B_power_sweep_p150_mbs4_r1",
+      "experiment": "B_power_sweep",
+      "power_w": 150,
+      "mbs": 4,
+      "rep": 1,
+      "block": 1,
+      "seq": 7
+    },
+    {
+      "run_id": "B_power_sweep_p210_mbs4_r1",
+      "experiment": "B_power_sweep",
+      "power_w": 210,
+      "mbs": 4,
+      "rep": 1,
+      "block": 1,
+      "seq": 8
+    },
+    {
+      "run_id": "B_power_sweep_p200_mbs4_r1",
+      "experiment": "B_power_sweep",
+      "power_w": 200,
+      "mbs": 4,
+      "rep": 1,
+      "block": 1,
+      "seq": 9
+    },
+    {
+      "run_id": "B_power_sweep_p240_mbs4_r1",
+      "experiment": "B_power_sweep",
+      "power_w": 240,
+      "mbs": 4,
+      "rep": 1,
+      "block": 1,
+      "seq": 10
+    },
+    {
+      "run_id": "B_power_sweep_p160_mbs4_r1",
+      "experiment": "B_power_sweep",
+      "power_w": 160,
+      "mbs": 4,
+      "rep": 1,
+      "block": 1,
+      "seq": 11
+    },
+    {
+      "run_id": "B_power_sweep_p160_mbs4_r2",
+      "experiment": "B_power_sweep",
+      "power_w": 160,
+      "mbs": 4,
+      "rep": 2,
+      "block": 2,
+      "seq": 12
+    },
+    {
+      "run_id": "B_power_sweep_p250_mbs4_r2",
+      "experiment": "B_power_sweep",
+      "power_w": 250,
+      "mbs": 4,
+      "rep": 2,
+      "block": 2,
+      "seq": 13
+    },
+    {
+      "run_id": "B_power_sweep_p200_mbs4_r2",
+      "experiment": "B_power_sweep",
+      "power_w": 200,
+      "mbs": 4,
+      "rep": 2,
+      "block": 2,
+      "seq": 14
+    },
+    {
+      "run_id": "B_power_sweep_p220_mbs4_r2",
+      "experiment": "B_power_sweep",
+      "power_w": 220,
+      "mbs": 4,
+      "rep": 2,
+      "block": 2,
+      "seq": 15
+    },
+    {
+      "run_id": "B_power_sweep_p180_mbs4_r2",
+      "experiment": "B_power_sweep",
+      "power_w": 180,
+      "mbs": 4,
+      "rep": 2,
+      "block": 2,
+      "seq": 16
+    },
+    {
+      "run_id": "B_power_sweep_p170_mbs4_r2",
+      "experiment": "B_power_sweep",
+      "power_w": 170,
+      "mbs": 4,
+      "rep": 2,
+      "block": 2,
+      "seq": 17
+    },
+    {
+      "run_id": "B_power_sweep_p240_mbs4_r2",
+      "experiment": "B_power_sweep",
+      "power_w": 240,
+      "mbs": 4,
+      "rep": 2,
+      "block": 2,
+      "seq": 18
+    },
+    {
+      "run_id": "B_power_sweep_p230_mbs4_r2",
+      "experiment": "B_power_sweep",
+      "power_w": 230,
+      "mbs": 4,
+      "rep": 2,
+      "block": 2,
+      "seq": 19
+    },
+    {
+      "run_id": "B_power_sweep_p190_mbs4_r2",
+      "experiment": "B_power_sweep",
+      "power_w": 190,
+      "mbs": 4,
+      "rep": 2,
+      "block": 2,
+      "seq": 20
+    },
+    {
+      "run_id": "B_power_sweep_p150_mbs4_r2",
+      "experiment": "B_power_sweep",
+      "power_w": 150,
+      "mbs": 4,
+      "rep": 2,
+      "block": 2,
+      "seq": 21
+    },
+    {
+      "run_id": "B_power_sweep_p210_mbs4_r2",
+      "experiment": "B_power_sweep",
+      "power_w": 210,
+      "mbs": 4,
+      "rep": 2,
+      "block": 2,
+      "seq": 22
+    },
+    {
+      "run_id": "B_power_sweep_p170_mbs4_r3",
+      "experiment": "B_power_sweep",
+      "power_w": 170,
+      "mbs": 4,
+      "rep": 3,
+      "block": 3,
+      "seq": 23
+    },
+    {
+      "run_id": "B_power_sweep_p180_mbs4_r3",
+      "experiment": "B_power_sweep",
+      "power_w": 180,
+      "mbs": 4,
+      "rep": 3,
+      "block": 3,
+      "seq": 24
+    },
+    {
+      "run_id": "B_power_sweep_p150_mbs4_r3",
+      "experiment": "B_power_sweep",
+      "power_w": 150,
+      "mbs": 4,
+      "rep": 3,
+      "block": 3,
+      "seq": 25
+    },
+    {
+      "run_id": "B_power_sweep_p220_mbs4_r3",
+      "experiment": "B_power_sweep",
+      "power_w": 220,
+      "mbs": 4,
+      "rep": 3,
+      "block": 3,
+      "seq": 26
+    },
+    {
+      "run_id": "B_power_sweep_p210_mbs4_r3",
+      "experiment": "B_power_sweep",
+      "power_w": 210,
+      "mbs": 4,
+      "rep": 3,
+      "block": 3,
+      "seq": 27
+    },
+    {
+      "run_id": "B_power_sweep_p160_mbs4_r3",
+      "experiment": "B_power_sweep",
+      "power_w": 160,
+      "mbs": 4,
+      "rep": 3,
+      "block": 3,
+      "seq": 28
+    },
+    {
+      "run_id": "B_power_sweep_p190_mbs4_r3",
+      "experiment": "B_power_sweep",
+      "power_w": 190,
+      "mbs": 4,
+      "rep": 3,
+      "block": 3,
+      "seq": 29
+    },
+    {
+      "run_id": "B_power_sweep_p250_mbs4_r3",
+      "experiment": "B_power_sweep",
+      "power_w": 250,
+      "mbs": 4,
+      "rep": 3,
+      "block": 3,
+      "seq": 30
+    },
+    {
+      "run_id": "B_power_sweep_p230_mbs4_r3",
+      "experiment": "B_power_sweep",
+      "power_w": 230,
+      "mbs": 4,
+      "rep": 3,
+      "block": 3,
+      "seq": 31
+    },
+    {
+      "run_id": "B_power_sweep_p200_mbs4_r3",
+      "experiment": "B_power_sweep",
+      "power_w": 200,
+      "mbs": 4,
+      "rep": 3,
+      "block": 3,
+      "seq": 32
+    },
+    {
+      "run_id": "B_power_sweep_p240_mbs4_r3",
+      "experiment": "B_power_sweep",
+      "power_w": 240,
+      "mbs": 4,
+      "rep": 3,
+      "block": 3,
+      "seq": 33
+    },
+    {
+      "run_id": "B_power_sweep_p200_mbs4_r4",
+      "experiment": "B_power_sweep",
+      "power_w": 200,
+      "mbs": 4,
+      "rep": 4,
+      "block": 4,
+      "seq": 34
+    },
+    {
+      "run_id": "B_power_sweep_p220_mbs4_r4",
+      "experiment": "B_power_sweep",
+      "power_w": 220,
+      "mbs": 4,
+      "rep": 4,
+      "block": 4,
+      "seq": 35
+    },
+    {
+      "run_id": "B_power_sweep_p150_mbs4_r4",
+      "experiment": "B_power_sweep",
+      "power_w": 150,
+      "mbs": 4,
+      "rep": 4,
+      "block": 4,
+      "seq": 36
+    },
+    {
+      "run_id": "B_power_sweep_p210_mbs4_r4",
+      "experiment": "B_power_sweep",
+      "power_w": 210,
+      "mbs": 4,
+      "rep": 4,
+      "block": 4,
+      "seq": 37
+    },
+    {
+      "run_id": "B_power_sweep_p190_mbs4_r4",
+      "experiment": "B_power_sweep",
+      "power_w": 190,
+      "mbs": 4,
+      "rep": 4,
+      "block": 4,
+      "seq": 38
+    },
+    {
+      "run_id": "B_power_sweep_p180_mbs4_r4",
+      "experiment": "B_power_sweep",
+      "power_w": 180,
+      "mbs": 4,
+      "rep": 4,
+      "block": 4,
+      "seq": 39
+    },
+    {
+      "run_id": "B_power_sweep_p170_mbs4_r4",
+      "experiment": "B_power_sweep",
+      "power_w": 170,
+      "mbs": 4,
+      "rep": 4,
+      "block": 4,
+      "seq": 40
+    },
+    {
+      "run_id": "B_power_sweep_p250_mbs4_r4",
+      "experiment": "B_power_sweep",
+      "power_w": 250,
+      "mbs": 4,
+      "rep": 4,
+      "block": 4,
+      "seq": 41
+    },
+    {
+      "run_id": "B_power_sweep_p230_mbs4_r4",
+      "experiment": "B_power_sweep",
+      "power_w": 230,
+      "mbs": 4,
+      "rep": 4,
+      "block": 4,
+      "seq": 42
+    },
+    {
+      "run_id": "B_power_sweep_p160_mbs4_r4",
+      "experiment": "B_power_sweep",
+      "power_w": 160,
+      "mbs": 4,
+      "rep": 4,
+      "block": 4,
+      "seq": 43
+    },
+    {
+      "run_id": "B_power_sweep_p240_mbs4_r4",
+      "experiment": "B_power_sweep",
+      "power_w": 240,
+      "mbs": 4,
+      "rep": 4,
+      "block": 4,
+      "seq": 44
+    },
+    {
+      "run_id": "B_power_sweep_p170_mbs4_r5",
+      "experiment": "B_power_sweep",
+      "power_w": 170,
+      "mbs": 4,
+      "rep": 5,
+      "block": 5,
+      "seq": 45
+    },
+    {
+      "run_id": "B_power_sweep_p190_mbs4_r5",
+      "experiment": "B_power_sweep",
+      "power_w": 190,
+      "mbs": 4,
+      "rep": 5,
+      "block": 5,
+      "seq": 46
+    },
+    {
+      "run_id": "B_power_sweep_p180_mbs4_r5",
+      "experiment": "B_power_sweep",
+      "power_w": 180,
+      "mbs": 4,
+      "rep": 5,
+      "block": 5,
+      "seq": 47
+    },
+    {
+      "run_id": "B_power_sweep_p250_mbs4_r5",
+      "experiment": "B_power_sweep",
+      "power_w": 250,
+      "mbs": 4,
+      "rep": 5,
+      "block": 5,
+      "seq": 48
+    },
+    {
+      "run_id": "B_power_sweep_p200_mbs4_r5",
+      "experiment": "B_power_sweep",
+      "power_w": 200,
+      "mbs": 4,
+      "rep": 5,
+      "block": 5,
+      "seq": 49
+    },
+    {
+      "run_id": "B_power_sweep_p210_mbs4_r5",
+      "experiment": "B_power_sweep",
+      "power_w": 210,
+      "mbs": 4,
+      "rep": 5,
+      "block": 5,
+      "seq": 50
+    },
+    {
+      "run_id": "B_power_sweep_p230_mbs4_r5",
+      "experiment": "B_power_sweep",
+      "power_w": 230,
+      "mbs": 4,
+      "rep": 5,
+      "block": 5,
+      "seq": 51
+    },
+    {
+      "run_id": "B_power_sweep_p240_mbs4_r5",
+      "experiment": "B_power_sweep",
+      "power_w": 240,
+      "mbs": 4,
+      "rep": 5,
+      "block": 5,
+      "seq": 52
+    },
+    {
+      "run_id": "B_power_sweep_p220_mbs4_r5",
+      "experiment": "B_power_sweep",
+      "power_w": 220,
+      "mbs": 4,
+      "rep": 5,
+      "block": 5,
+      "seq": 53
+    },
+    {
+      "run_id": "B_power_sweep_p160_mbs4_r5",
+      "experiment": "B_power_sweep",
+      "power_w": 160,
+      "mbs": 4,
+      "rep": 5,
+      "block": 5,
+      "seq": 54
+    },
+    {
+      "run_id": "B_power_sweep_p150_mbs4_r5",
+      "experiment": "B_power_sweep",
+      "power_w": 150,
+      "mbs": 4,
+      "rep": 5,
+      "block": 5,
+      "seq": 55
+    }
+  ],
+  "smoke": false,
   "conditions": [
     [
-      "B_default_power_baseline",
-      null,
+      "B_power_sweep",
+      150,
       4
     ],
     [
-      "C_batch_scaling_default_power",
-      null,
-      1
+      "B_power_sweep",
+      160,
+      4
     ],
     [
-      "C_batch_scaling_default_power",
-      null,
-      2
+      "B_power_sweep",
+      170,
+      4
     ],
     [
-      "C_batch_scaling_default_power",
-      null,
-      8
+      "B_power_sweep",
+      180,
+      4
+    ],
+    [
+      "B_power_sweep",
+      190,
+      4
+    ],
+    [
+      "B_power_sweep",
+      200,
+      4
+    ],
+    [
+      "B_power_sweep",
+      210,
+      4
+    ],
+    [
+      "B_power_sweep",
+      220,
+      4
+    ],
+    [
+      "B_power_sweep",
+      230,
+      4
+    ],
+    [
+      "B_power_sweep",
+      240,
+      4
+    ],
+    [
+      "B_power_sweep",
+      250,
+      4
     ]
-  ],
-  "plan": [
-    {
-      "run_id": "C_batch_scaling_default_power_pdefault_mbs1_r1",
-      "experiment": "C_batch_scaling_default_power",
-      "power_w": null,
-      "mbs": 1,
-      "rep": 1
-    },
-    {
-      "run_id": "C_batch_scaling_default_power_pdefault_mbs2_r1",
-      "experiment": "C_batch_scaling_default_power",
-      "power_w": null,
-      "mbs": 2,
-      "rep": 1
-    },
-    {
-      "run_id": "C_batch_scaling_default_power_pdefault_mbs8_r1",
-      "experiment": "C_batch_scaling_default_power",
-      "power_w": null,
-      "mbs": 8,
-      "rep": 1
-    },
-    {
-      "run_id": "B_default_power_baseline_pdefault_mbs4_r1",
-      "experiment": "B_default_power_baseline",
-      "power_w": null,
-      "mbs": 4,
-      "rep": 1
-    },
-    {
-      "run_id": "C_batch_scaling_default_power_pdefault_mbs1_r2",
-      "experiment": "C_batch_scaling_default_power",
-      "power_w": null,
-      "mbs": 1,
-      "rep": 2
-    },
-    {
-      "run_id": "C_batch_scaling_default_power_pdefault_mbs2_r2",
-      "experiment": "C_batch_scaling_default_power",
-      "power_w": null,
-      "mbs": 2,
-      "rep": 2
-    },
-    {
-      "run_id": "B_default_power_baseline_pdefault_mbs4_r2",
-      "experiment": "B_default_power_baseline",
-      "power_w": null,
-      "mbs": 4,
-      "rep": 2
-    },
-    {
-      "run_id": "C_batch_scaling_default_power_pdefault_mbs8_r2",
-      "experiment": "C_batch_scaling_default_power",
-      "power_w": null,
-      "mbs": 8,
-      "rep": 2
-    },
-    {
-      "run_id": "B_default_power_baseline_pdefault_mbs4_r3",
-      "experiment": "B_default_power_baseline",
-      "power_w": null,
-      "mbs": 4,
-      "rep": 3
-    },
-    {
-      "run_id": "C_batch_scaling_default_power_pdefault_mbs1_r3",
-      "experiment": "C_batch_scaling_default_power",
-      "power_w": null,
-      "mbs": 1,
-      "rep": 3
-    },
-    {
-      "run_id": "C_batch_scaling_default_power_pdefault_mbs2_r3",
-      "experiment": "C_batch_scaling_default_power",
-      "power_w": null,
-      "mbs": 2,
-      "rep": 3
-    },
-    {
-      "run_id": "C_batch_scaling_default_power_pdefault_mbs8_r3",
-      "experiment": "C_batch_scaling_default_power",
-      "power_w": null,
-      "mbs": 8,
-      "rep": 3
-    },
-    {
-      "run_id": "C_batch_scaling_default_power_pdefault_mbs1_r4",
-      "experiment": "C_batch_scaling_default_power",
-      "power_w": null,
-      "mbs": 1,
-      "rep": 4
-    },
-    {
-      "run_id": "C_batch_scaling_default_power_pdefault_mbs2_r4",
-      "experiment": "C_batch_scaling_default_power",
-      "power_w": null,
-      "mbs": 2,
-      "rep": 4
-    },
-    {
-      "run_id": "B_default_power_baseline_pdefault_mbs4_r4",
-      "experiment": "B_default_power_baseline",
-      "power_w": null,
-      "mbs": 4,
-      "rep": 4
-    },
-    {
-      "run_id": "C_batch_scaling_default_power_pdefault_mbs8_r4",
-      "experiment": "C_batch_scaling_default_power",
-      "power_w": null,
-      "mbs": 8,
-      "rep": 4
-    },
-    {
-      "run_id": "B_default_power_baseline_pdefault_mbs4_r5",
-      "experiment": "B_default_power_baseline",
-      "power_w": null,
-      "mbs": 4,
-      "rep": 5
-    },
-    {
-      "run_id": "C_batch_scaling_default_power_pdefault_mbs2_r5",
-      "experiment": "C_batch_scaling_default_power",
-      "power_w": null,
-      "mbs": 2,
-      "rep": 5
-    },
-    {
-      "run_id": "C_batch_scaling_default_power_pdefault_mbs1_r5",
-      "experiment": "C_batch_scaling_default_power",
-      "power_w": null,
-      "mbs": 1,
-      "rep": 5
-    },
-    {
-      "run_id": "C_batch_scaling_default_power_pdefault_mbs8_r5",
-      "experiment": "C_batch_scaling_default_power",
-      "power_w": null,
-      "mbs": 8,
-      "rep": 5
-    }
-  ],
-  "smoke": false
+  ]
 }

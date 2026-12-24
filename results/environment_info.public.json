@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-16T15:25:15-0500",
+  "timestamp": "2026-12-16T17:33:12-0500",
   "kernel": "6.8.0-155-generic",
   "python": "3.11.18",
   "user": "zwang266",
@@ -34,7 +34,7 @@
       "memory": 0
     },
     "running_gpu_pids": [],
-    "temperature_c": 35
+    "temperature_c": 28
   },
   "torch": {
     "version": "2.15.0+cu132",
@@ -52,8 +52,8 @@
     "flux": null,
     "detected": false
   },
-  "disk_home_free_gib": 22.563331604003906,
+  "disk_home_free_gib": 22.218509674072266,
   "cpu_count": 48,
-  "nvidia_smi": "Wed Dec 16 15:25:16 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 620.73.04              KMD Version: 620.73.04     CUDA UMD Version: 13.5     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA A100-PCIE-40GB          Off |   00000000:CA:00.0 Off |                    0 |\n| N/A   35C    P0             32W /  250W |       4MiB /  40960MiB |      0%      Default |\n|                                         |                        |             Disabled |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|  No running processes found                                                             |\n+-----------------------------------------------------------------------------------------+",
+  "nvidia_smi": "Wed Dec 16 17:33:13 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 620.73.04              KMD Version: 620.73.04     CUDA UMD Version: 13.5     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA A100-PCIE-40GB          Off |   00000000:CA:00.0 Off |                    0 |\n| N/A   28C    P0             31W /  250W |       4MiB /  40960MiB |      0%      Default |\n|                                         |                        |             Disabled |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|  No running processes found                                                             |\n+-----------------------------------------------------------------------------------------+",
   "_sanitized": "hostname and user lists removed for publication; original kept on the server"
 }

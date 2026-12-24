@@ -1,12 +1,18 @@
-"""Single measurement executor (one process per measurement).
+"""Phase-2 single measurement executor (one process per measurement; runs as the NORMAL user).
 
 Modes:
-  memtest --mbs N           short feasibility test for one micro-batch size
-  idle    --duration S      idle power measurement (NO CUDA context is created)
-  train   --mbs N --run-id  one warm-up + steady-state training measurement
+  idle     idle power, NO CUDA context (identical to phase 1)
+  ctxidle  idle power WITH a CUDA context and the MBS-4 model + AdamW state resident (no kernels running)
+  train    one warm-up + steady-state training measurement at the power limit already set by odc_powerd
 
-Writes <out>.json (result) and <out>_telemetry.csv (raw NVML samples).
-The power limit is NOT changed here; the orchestrator owns that.
+`build` and `make_step` are copied verbatim from phase-1 scripts/benchmark.py (same model, init, data
+stream, optimizer, step). Differences from phase 1 (all in measurement bookkeeping, not in the workload):
+  * the measurement window is EXACTLY `measure_steps` (300) optimizer steps (phase 1: >=300 steps AND
+    >=60 s, which for MBS 4 at 250 W also gave exactly 300); >=60 s is now a validity check;
+  * every telemetry sample in the window must show enforced limit == requested limit (+-0.5 W);
+  * extra fields: start/measure-start temperature, per-reason throttle fractions, loss mean, FLOPs/token,
+    wall-clock window timestamps, block / sequence metadata, thermal-gate info.
+The power limit is NEVER changed here.
 """
 import argparse
 import csv
@@ -62,7 +68,19 @@ def window_stats(samples, t0, t1, key):
     return m, sd, min(v), max(v)
 
 
-# --------------------------------------------------------------------------- idle
+def value_at(samples, t, key):
+    after = [s for s in samples if s["t_mono"] >= t and s.get(key) is not None]
+    return after[0][key] if after else None
+
+
+def enforced_check(samples, t0, t1, requested, tol):
+    v = [s.get("enforced_power_limit_w") for s in samples if t0 <= s["t_mono"] <= t1]
+    bad = [x for x in v if x is None or requested is None or abs(x - requested) > tol]
+    return len(v), len(bad), (min(x for x in v if x is not None) if any(x is not None for x in v) else None), \
+        (max(x for x in v if x is not None) if any(x is not None for x in v) else None)
+
+
+# --------------------------------------------------------------------------- idle (no CUDA context)
 def run_idle(cfg, args):
     mcfg = cfg["measurement"]
     s = monitor.Sampler(cfg["gpu_index"], mcfg["sample_interval_s"], requested_w=args.requested_w)
@@ -72,23 +90,13 @@ def run_idle(cfg, args):
     while time.monotonic() < t_end_settle and not _STOP:
         time.sleep(0.2)
     s.phase = "idle"
-    t0, e0 = time.monotonic(), monitor.energy_mj(s.h)
+    t0, e0, u0 = time.monotonic(), monitor.energy_mj(s.h), time.time()
     while time.monotonic() < t0 + args.duration and not _STOP:
         time.sleep(0.2)
-    t1, e1 = time.monotonic(), monitor.energy_mj(s.h)
+    t1, e1, u1 = time.monotonic(), monitor.energy_mj(s.h), time.time()
     s.stop()
-    res = {"mode": "idle", "run_id": args.run_id, "gpu_uuid": s.uuid, "duration_s": t1 - t0,
-           "interrupted": _STOP}
-    for key in ("power_instant_w", "power_avg_w", "temperature_c", "gpu_util_pct", "mem_used_mib"):
-        m, sd, mn, mx = window_stats(s.samples, t0, t1, key)
-        res.update({f"{key}_mean": m, f"{key}_std": sd, f"{key}_min": mn, f"{key}_max": mx})
-    res["energy_counter_j"] = (e1 - e0) / 1000 if e0 is not None and e1 is not None else None
-    res["power_from_counter_w"] = res["energy_counter_j"] / (t1 - t0) if res["energy_counter_j"] else None
-    res["energy_trapz_j"] = monitor.trapz_energy_j(s.samples, t0, t1)
-    res["n_samples"] = sum(1 for x in s.samples if t0 <= x["t_mono"] <= t1)
-    res["max_foreign_procs"] = max((x["n_foreign_procs"] for x in s.samples), default=0)
-    res["valid"] = (not _STOP) and res["max_foreign_procs"] == 0 and \
-        (res["gpu_util_pct_max"] or 0) == 0
+    res = idle_result("idle", args, s, t0, t1, e0, e1, u0, u1)
+    res["valid"] = (not _STOP) and res["max_foreign_procs"] == 0 and (res["gpu_util_pct_max"] or 0) == 0
     if not res["valid"]:
         res["invalid_reason"] = "interrupted" if _STOP else "GPU not idle / foreign process present"
     write_telemetry(args.out + "_telemetry.csv", s.samples, args.run_id)
@@ -96,7 +104,23 @@ def run_idle(cfg, args):
     return 0 if res["valid"] else 3
 
 
-# ------------------------------------------------------------------------ training
+def idle_result(mode, args, s, t0, t1, e0, e1, u0, u1):
+    res = {"mode": mode, "run_id": args.run_id, "gpu_uuid": s.uuid, "duration_s": t1 - t0,
+           "requested_power_limit_w": args.requested_w, "window_t0_unix": u0, "window_t1_unix": u1,
+           "interrupted": _STOP}
+    for key in ("power_instant_w", "power_avg_w", "temperature_c", "gpu_util_pct", "mem_used_mib",
+                "enforced_power_limit_w", "sm_clock_mhz"):
+        m, sd, mn, mx = window_stats(s.samples, t0, t1, key)
+        res.update({f"{key}_mean": m, f"{key}_std": sd, f"{key}_min": mn, f"{key}_max": mx})
+    res["energy_counter_j"] = (e1 - e0) / 1000 if e0 is not None and e1 is not None else None
+    res["power_from_counter_w"] = res["energy_counter_j"] / (t1 - t0) if res["energy_counter_j"] else None
+    res["energy_trapz_j"] = monitor.trapz_energy_j(s.samples, t0, t1)
+    res["n_samples"] = sum(1 for x in s.samples if t0 <= x["t_mono"] <= t1)
+    res["max_foreign_procs"] = max((x["n_foreign_procs"] for x in s.samples), default=0)
+    return res
+
+
+# ------------------------------------------------------------------------ training (verbatim from phase 1)
 def build(cfg, mbs):
     import torch
     from model import GPT, count_params
@@ -142,39 +166,54 @@ def make_step(model, opt, pool, cfg):
     return step
 
 
-def run_memtest(cfg, args):
+# --------------------------------------------------------------------------- idle WITH CUDA context
+def run_ctxidle(cfg, args):
     import torch
-    res = {"mode": "memtest", "mbs": args.mbs}
+    mcfg = cfg["measurement"]
+    s = monitor.Sampler(cfg["gpu_index"], mcfg["sample_interval_s"], requested_w=args.requested_w)
+    s.start()
     try:
+        s.phase = "init"
         model, opt, pool, n = build(cfg, args.mbs)
         step = make_step(model, opt, pool, cfg)
-        torch.cuda.reset_peak_memory_stats()
-        losses = []
-        t0 = time.perf_counter()
-        for i in range(cfg["memory_test"]["steps"]):
-            losses.append(step(i).item())
+        for i in range(5):  # allocate optimizer state / activations once, then stop computing
+            step(i)
         torch.cuda.synchronize()
-        dt = time.perf_counter() - t0
-        tot = torch.cuda.get_device_properties(0).total_memory
-        res.update(ok=True, n_params=n, losses=losses,
-                   peak_allocated_gib=torch.cuda.max_memory_allocated() / 2**30,
-                   peak_reserved_gib=torch.cuda.max_memory_reserved() / 2**30,
-                   total_gib=tot / 2**30,
-                   reserved_fraction=torch.cuda.max_memory_reserved() / tot,
-                   rough_step_s=dt / len(losses),
-                   finite=all(math.isfinite(l) for l in losses))
-    except torch.OutOfMemoryError as e:
-        res.update(ok=False, error="OOM: " + str(e).splitlines()[0])
+        s.phase = "settle"
+        t_end = time.monotonic() + args.settle
+        while time.monotonic() < t_end and not _STOP:
+            time.sleep(0.2)
+        s.phase = "ctx_idle"
+        t0, e0, u0 = time.monotonic(), monitor.energy_mj(s.h), time.time()
+        while time.monotonic() < t0 + args.duration and not _STOP:
+            time.sleep(0.2)
+        t1, e1, u1 = time.monotonic(), monitor.energy_mj(s.h), time.time()
+        s.stop()
+        res = idle_result("ctxidle", args, s, t0, t1, e0, e1, u0, u1)
+        res["mbs"] = args.mbs
+        res["torch_memory_allocated_gib"] = torch.cuda.memory_allocated() / 2**30
+        res["valid"] = (not _STOP) and res["max_foreign_procs"] == 0 and (res["gpu_util_pct_max"] or 0) == 0
+        if not res["valid"]:
+            res["invalid_reason"] = "interrupted" if _STOP else "GPU not idle / foreign process present"
+        del model, opt
+    except Exception as e:  # noqa: BLE001
+        s.stop()
+        res = {"mode": "ctxidle", "run_id": args.run_id, "valid": False,
+               "invalid_reason": f"{type(e).__name__}: {e}", "traceback": traceback.format_exc()}
+    write_telemetry(args.out + "_telemetry.csv", s.samples, args.run_id)
     write_json(args.out + ".json", res)
-    return 0
+    return 0 if res.get("valid") else 3
 
 
+# ------------------------------------------------------------------------------- training run
 def run_train(cfg, args):
     import torch
+    from model import train_flops_per_token
     mcfg = cfg["measurement"]
     seq = cfg["model"]["seq_len"]
     res = {"mode": "train", "run_id": args.run_id, "mbs": args.mbs, "experiment": args.experiment,
-           "repetition": args.rep, "requested_power_limit_w": args.requested_w,
+           "repetition": args.rep, "block": args.rep, "sequence_index": args.seq,
+           "requested_power_limit_w": args.requested_w, "thermal_gate": json.loads(args.gate_json or "{}"),
            "start_unix": time.time(), "valid": False}
     s = monitor.Sampler(cfg["gpu_index"], mcfg["sample_interval_s"], requested_w=args.requested_w)
     s.start()
@@ -185,9 +224,10 @@ def run_train(cfg, args):
         s.phase = "init"
         model, opt, pool, n = build(cfg, args.mbs)
         res["n_params"] = n
+        res["flops_per_token"] = train_flops_per_token(cfg["model"], n)
         step = make_step(model, opt, pool, cfg)
 
-        # ---- warm-up (excluded) -----------------------------------------
+        # ---- warm-up (excluded) -- identical rule to phase 1 -------------------------
         s.phase = "warmup"
         tw = time.monotonic()
         i = 0
@@ -199,19 +239,20 @@ def run_train(cfg, args):
         torch.cuda.synchronize()
         res["warmup_steps"], res["warmup_s"] = i, time.monotonic() - tw
         res["warmup_steps_required"] = mcfg["warmup_steps"]
-        res["measure_min_steps_required"] = mcfg["measure_min_steps"]
+        res["measure_steps_required"] = mcfg["measure_steps"]
         res["measure_min_seconds_required"] = mcfg["measure_min_seconds"]
         torch.cuda.reset_peak_memory_stats()
 
-        # ---- steady-state measurement -----------------------------------
-        losses = torch.empty(100000, device="cuda")
+        # ---- steady-state measurement: exactly measure_steps optimizer steps -----------
+        N = int(mcfg["measure_steps"])
+        losses = torch.empty(N, device="cuda")
         evs = []
         torch.cuda.synchronize()
         s.phase = "measure"
-        t0 = time.monotonic()
+        t0, u0 = time.monotonic(), time.time()
         e0 = monitor.energy_mj(s.h)
         k = 0
-        while not _STOP:
+        while k < N and not _STOP:
             a, b = torch.cuda.Event(enable_timing=True), torch.cuda.Event(enable_timing=True)
             a.record()
             losses[k] = step(i + k)
@@ -220,10 +261,8 @@ def run_train(cfg, args):
             k += 1
             if k % 10 == 0:
                 torch.cuda.synchronize()
-                if k >= mcfg["measure_min_steps"] and time.monotonic() - t0 >= mcfg["measure_min_seconds"]:
-                    break
-        torch.cuda.synchronize()
-        t1 = time.monotonic()
+        torch.cuda.synchronize()                 # all queued GPU work finished before the window closes
+        t1, u1 = time.monotonic(), time.time()
         e1 = monitor.energy_mj(s.h)
         s.phase = "done"
         time.sleep(0.3)
@@ -241,6 +280,7 @@ def run_train(cfg, args):
         thr = [x["throttle_reasons"] or 0 for x in win]
         res.update(
             steps=k, tokens=tokens, tokens_per_step=args.mbs * seq, elapsed_s=elapsed,
+            measure_t0_unix=u0, measure_t1_unix=u1,
             throughput_tokens_per_s=tokens / elapsed,
             step_time_ms_mean=elapsed / k * 1000,
             step_time_ms_event_mean=sum(st) / len(st),
@@ -252,7 +292,7 @@ def run_train(cfg, args):
             energy_j_per_token=energy / tokens,
             tokens_per_j=tokens / energy,
             counter_vs_trapz_rel_diff=(e_cnt - e_trap) / e_cnt if e_cnt and e_trap else None,
-            loss_first=L[0], loss_last=L[-1], loss_min=min(L), loss_max=max(L),
+            loss_first=L[0], loss_last=L[-1], loss_min=min(L), loss_max=max(L), loss_mean=sum(L) / len(L),
             losses_finite=all(math.isfinite(v) for v in L),
             peak_allocated_gib=torch.cuda.max_memory_allocated() / 2**30,
             peak_reserved_gib=torch.cuda.max_memory_reserved() / 2**30,
@@ -262,11 +302,22 @@ def run_train(cfg, args):
             thermal_throttle_fraction=sum(1 for v in thr if v & monitor.THERMAL_MASK) / max(1, len(thr)),
             power_cap_fraction=sum(1 for v in thr if v & 0x4) / max(1, len(thr)),
             interrupted=_STOP,
+            temperature_c_process_start=s.samples[0]["temperature_c"] if s.samples else None,
+            temperature_c_measure_start=value_at(s.samples, t0, "temperature_c"),
+            temperature_c_measure_end=([x["temperature_c"] for x in win if x.get("temperature_c") is not None]
+                                       or [None])[-1],
         )
+        for bit, name in monitor.THROTTLE_BITS.items():
+            res[f"throttle_{name}_fraction"] = sum(1 for v in thr if v & bit) / max(1, len(thr))
         for key in ("temperature_c", "sm_clock_mhz", "mem_clock_mhz", "gpu_util_pct",
-                    "mem_util_pct", "mem_used_mib", "enforced_power_limit_w", "power_instant_w"):
+                    "mem_util_pct", "mem_used_mib", "enforced_power_limit_w", "power_instant_w", "power_avg_w"):
             m, sd, mn, mx = window_stats(s.samples, t0, t1, key)
-            res[f"{key}_mean"], res[f"{key}_std"], res[f"{key}_max"] = m, sd, mx
+            res[f"{key}_mean"], res[f"{key}_std"], res[f"{key}_min"], res[f"{key}_max"] = m, sd, mn, mx
+        res["peak_sampled_power_w"] = res["power_instant_w_max"]
+        n_enf, n_bad, enf_min, enf_max = enforced_check(s.samples, t0, t1, args.requested_w,
+                                                        mcfg["enforced_limit_tolerance_w"])
+        res.update(enforced_samples=n_enf, enforced_mismatch_samples=n_bad,
+                   enforced_power_limit_w_min=enf_min, enforced_power_limit_w_max=enf_max)
         reasons = []
         if _STOP:
             reasons.append("interrupted")
@@ -274,8 +325,12 @@ def run_train(cfg, args):
             reasons.append("non-finite loss")
         if res["max_foreign_procs"] > 0:
             reasons.append("foreign GPU process during measurement")
-        if k < mcfg["measure_min_steps"] or elapsed < mcfg["measure_min_seconds"]:
-            reasons.append("measurement window too short")
+        if k < N:
+            reasons.append(f"only {k}/{N} measurement steps")
+        if elapsed < mcfg["measure_min_seconds"]:
+            reasons.append(f"measurement window {elapsed:.1f} s < {mcfg['measure_min_seconds']} s")
+        if n_bad > 0 or n_enf == 0:
+            reasons.append(f"enforced power limit != requested in {n_bad}/{n_enf} samples")
         if res["thermal_throttle_fraction"] > 0.05:
             reasons.append("thermal/HW throttling > 5% of samples")
         if res["n_samples"] < 0.5 * elapsed / mcfg["sample_interval_s"]:
@@ -296,32 +351,36 @@ def run_train(cfg, args):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("mode", choices=["memtest", "idle", "train"])
-    ap.add_argument("--config", default=os.path.join(ROOT, "config.yaml"))
-    ap.add_argument("--mbs", type=int, default=1)
+    ap.add_argument("mode", choices=["idle", "ctxidle", "train"])
+    ap.add_argument("--config", default=os.path.join(ROOT, "configs", "config.yaml"))
+    ap.add_argument("--mbs", type=int, default=None)
     ap.add_argument("--out", required=True, help="output path prefix (no extension)")
     ap.add_argument("--run-id", default="adhoc")
-    ap.add_argument("--experiment", default="adhoc")
+    ap.add_argument("--experiment", default="B_power_sweep")
     ap.add_argument("--rep", type=int, default=0)
+    ap.add_argument("--seq", type=int, default=-1)
     ap.add_argument("--requested-w", type=float, default=None)
+    ap.add_argument("--gate-json", default=None)
     ap.add_argument("--duration", type=float, default=None)
     ap.add_argument("--settle", type=float, default=0.0)
-    # smoke-test overrides
+    # preflight-only overrides (never used for the formal sweep)
     ap.add_argument("--warmup-steps", type=int)
     ap.add_argument("--warmup-min-seconds", type=float)
-    ap.add_argument("--measure-min-steps", type=int)
+    ap.add_argument("--measure-steps", type=int)
     ap.add_argument("--measure-min-seconds", type=float)
     args = ap.parse_args()
     with open(args.config) as f:
         cfg = yaml.safe_load(f)
     m = cfg["measurement"]
-    for k in ("warmup_steps", "warmup_min_seconds", "measure_min_steps", "measure_min_seconds"):
+    for k in ("warmup_steps", "warmup_min_seconds", "measure_steps", "measure_min_seconds"):
         if getattr(args, k) is not None:
             m[k] = getattr(args, k)
+    if args.mbs is None:
+        args.mbs = cfg["micro_batch_size"]
     if args.duration is None:
-        args.duration = m["idle_duration_s"]
+        args.duration = m["ctx_idle_duration_s"] if args.mode == "ctxidle" else m["idle_duration_s"]
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
-    fn = {"memtest": run_memtest, "idle": run_idle, "train": run_train}[args.mode]
+    fn = {"idle": run_idle, "ctxidle": run_ctxidle, "train": run_train}[args.mode]
     sys.exit(fn(cfg, args))
 
 

@@ -1,2 +1,0 @@
-
-==== 2026-12-16 20:15:16 /home/zwang266/miniconda3/envs/neo/bin/python scripts/benchmark.py idle --out /mnt/data/zwang266/ODC_A100_Profiling/phase2_power_sweep/data/raw/runs/A_idle_post --run-id A_idle_post --duration 120 --settle 120 --requested-w 250.0 --config /mnt/data/zwang266/ODC_A100_Profiling/phase2_power_sweep/configs/config.yaml

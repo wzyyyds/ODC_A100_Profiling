@@ -1,6 +1,5 @@
 # third-party libraries installed locally (reinstall from requirements.txt)
 .pylibs/
-phase2_power_sweep/.pylibs
 # Python bytecode / temp files
 __pycache__/
 *.pyc

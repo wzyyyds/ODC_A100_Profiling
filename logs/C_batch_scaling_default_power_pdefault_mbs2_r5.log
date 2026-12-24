@@ -1,2 +1,0 @@
-
-==== 2026-12-16 16:14:39 /home/zwang266/miniconda3/envs/neo/bin/python scripts/benchmark.py train --mbs 2 --out /home/zwang266/ODC_A100_Profiling/data/raw/runs/C_batch_scaling_default_power_pdefault_mbs2_r5 --run-id C_batch_scaling_default_power_pdefault_mbs2_r5 --experiment C_batch_scaling_default_power --rep 5 --requested-w 250.0 --config /home/zwang266/ODC_A100_Profiling/config.yaml
