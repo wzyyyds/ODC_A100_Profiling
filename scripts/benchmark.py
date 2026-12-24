@@ -1,14 +1,12 @@
 """Phase-2 single measurement executor (one process per measurement; runs as the NORMAL user).
 
 Modes:
-  idle     idle power, NO CUDA context (identical to phase 1)
+  idle     idle power without a CUDA context
   ctxidle  idle power WITH a CUDA context and the MBS-4 model + AdamW state resident (no kernels running)
   train    one warm-up + steady-state training measurement at the power limit already set by odc_powerd
 
-`build` and `make_step` are copied verbatim from phase-1 scripts/benchmark.py (same model, init, data
-stream, optimizer, step). Differences from phase 1 (all in measurement bookkeeping, not in the workload):
-  * the measurement window is EXACTLY `measure_steps` (300) optimizer steps (phase 1: >=300 steps AND
-    >=60 s, which for MBS 4 at 250 W also gave exactly 300); >=60 s is now a validity check;
+During training:
+  * the measurement window covers exactly `measure_steps` (300) optimizer steps and must last at least 60 s;
   * every telemetry sample in the window must show enforced limit == requested limit (+-0.5 W);
   * extra fields: start/measure-start temperature, per-reason throttle fractions, loss mean, FLOPs/token,
     wall-clock window timestamps, block / sequence metadata, thermal-gate info.
@@ -120,7 +118,7 @@ def idle_result(mode, args, s, t0, t1, e0, e1, u0, u1):
     return res
 
 
-# ------------------------------------------------------------------------ training (verbatim from phase 1)
+# ------------------------------------------------------------------------ training
 def build(cfg, mbs):
     import torch
     from model import GPT, count_params
@@ -227,7 +225,7 @@ def run_train(cfg, args):
         res["flops_per_token"] = train_flops_per_token(cfg["model"], n)
         step = make_step(model, opt, pool, cfg)
 
-        # ---- warm-up (excluded) -- identical rule to phase 1 -------------------------
+        # ---- warm-up (excluded) -----------------------------------------------------
         s.phase = "warmup"
         tw = time.monotonic()
         i = 0

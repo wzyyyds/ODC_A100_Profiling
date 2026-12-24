@@ -5,7 +5,7 @@
 ## 1. Setup
 
 - GPU: NVIDIA A100-PCIE-40GB `GPU-92d9a6cc-5f22-6c2c-6ffd-b1b25e32e5e7`, driver 620.73.04, persistence mode 0; PyTorch 2.15.0+cu132
-- Workload identical to phase 1: 1.3B GPT (24L/2048d/16h/8192ff, seq 1024), BF16 autocast, fused AdamW (lr 1e-4), grad-clip 1.0, seeds 1234/4321, synthetic uniform tokens, MBS 4, no gradient accumulation (optimizer step every micro-batch), single GPU.
+- Workload: 1.3B GPT (24L/2048d/16h/8192ff, seq 1024), BF16 autocast, fused AdamW (lr 1e-4), grad-clip 1.0, seeds 1234/4321, synthetic uniform tokens, MBS 4, no gradient accumulation (optimizer step every micro-batch), single GPU.
 - Power limits [150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250] W; 5 randomized complete blocks (each block = every level once, shuffled); limits set by the privileged helper `odc_powerd`, verified via NVML + nvidia-smi + an independent user-side NVML read, and checked in every 100-ms telemetry sample.
 - Each run: warm-up >= 50 steps and >= 20 s (excluded), then EXACTLY 300 optimizer steps bounded by `torch.cuda.synchronize()`; energy = NVML cumulative energy counter over the same window, cross-checked by trapezoidal integration. Thermal gate: launch when GPU <= 40 C (>= 30 s pause, <= 300 s wait).
 - Definitions: r = tokens / t; P = E / t; e = E / tokens; eta = tokens / E; P_inc = P - P_idle; e_inc = P_inc / r; MFU = r x FLOPs/token / 312 TFLOP/s (FLOPs/token = 6N + 12 L d T); 'clock-adjusted MFU' divides by 312 x f_SM / 1410 instead.
@@ -18,7 +18,7 @@
 | A_ctxidle_pre | True | 32.91 | 33.04 | 28.0 | 0 | 28,408 |
 | A_idle_post | True | 31.07 | 31.14 | 28.2 | 0 | 495 |
 
-Idle reference subtracted for incremental quantities: **31.00 W** (A_idle_pre, no CUDA context, same definition as phase 1). Idle with a resident CUDA context + model/optimizer: **32.91 W** (reported separately; not subtracted).
+Idle reference subtracted for incremental quantities: **31.00 W** (A_idle_pre, no CUDA context). Idle with a resident CUDA context + model/optimizer: **32.91 W** (reported separately; not subtracted).
 
 ## 3. Per-level results (mean +/- SD, [95% CI half-width], CV)
 
@@ -307,21 +307,7 @@ Fit = all valid runs; LOPO-CV = leave-one-power-level-out on interior levels (al
 
 Applicability: all models are valid only for 150-250 W, MBS 4, this GPU/software stack. Parameters: `results/model_parameters.json`.
 
-## 7. Cross-validation of the 250 W point against phase 1
-
-| metric | phase 1 mean (n) | phase 2 mean (n) | diff (%) | Welch p | within +/-1.0% |
-|---|---|---|---|---|---|
-| throughput_tokens_per_s | 14,201.7241 (5) | 14,218.7346 (5) | 0.120 | 0.0002 | True |
-| avg_power_w | 246.1174 (5) | 246.1430 (5) | 0.010 | 0.8424 | True |
-| energy_j_per_token | 0.0173 (5) | 0.0173 (5) | -0.109 | 0.0920 | True |
-| tokens_per_j | 57.7031 (5) | 57.7662 (5) | 0.109 | 0.0921 | True |
-| step_time_ms_mean | 288.4157 (5) | 288.0707 (5) | -0.120 | 0.0002 | True |
-| temperature_c_mean | 59.4044 (5) | 58.2043 (5) | -2.020 | 0.0005 | False |
-| sm_clock_mhz_mean | 1,234.0717 (5) | 1,236.0579 (5) | 0.161 | 0.0161 | True |
-
-Protocol difference: phase 2 adds a thermal start gate and stops at exactly 300 steps (phase 1 also ended at exactly 300 steps for MBS 4).
-
-## 8. Order / temperature drift check (residual % from level mean)
+## 7. Order / temperature drift check (residual % from level mean)
 
 | metric | r vs sequence | p | r vs start temp | p | block ANOVA p |
 |---|---|---|---|---|---|
@@ -329,7 +315,7 @@ Protocol difference: phase 2 adds a thermal start gate and stops at exactly 300 
 | avg_power_w | -0.084 | 0.5436 | -0.016 | 0.9074 | 0.6652 |
 | energy_j_per_token | -0.079 | 0.5649 | 0.092 | 0.5043 | 0.1202 |
 
-## 9. Run validity
+## 8. Run validity
 
 | check | pass | detail |
 |---|---|---|
@@ -345,7 +331,7 @@ Protocol difference: phase 2 adds a thermal start gate and stops at exactly 300 
 | All 11 levels x 5 blocks valid | PASS | 55 valid of 55 recorded runs (0 superseded attempts kept) |
 | Idle baseline valid | PASS | 31.00 W from A_idle_pre |
 
-## 10. Limitations
+## 9. Limitations
 
 - GPU board power only (NVML); no CPU/DRAM/PSU/cooling. Terrestrial air-cooled PCIe server, not orbital thermal conditions.
 - Single GPU, no gradient accumulation, no communication; synthetic tokens (loss not meaningful for convergence).

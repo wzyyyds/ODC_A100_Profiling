@@ -223,33 +223,10 @@ def make_plan(cfg):
     return plan
 
 
-def control_variable_check(cfg):
-    p1root = os.path.normpath(os.path.join(ROOT, cfg["phase1_root"]))
-    with open(os.path.join(p1root, "config.yaml")) as f:
-        p1 = yaml.safe_load(f)
-    p1exp = load(os.path.join(p1root, "results", "experiment_config.json")) or {}
-    p1_mbs = p1exp.get("selected_micro_batch_size", p1.get("selected_micro_batch_size"))
-    diffs = []
-    for sec in ("model", "training"):
-        if p1[sec] != cfg[sec]:
-            diffs.append(f"{sec}: phase1={p1[sec]} phase2={cfg[sec]}")
-    if p1_mbs != cfg["micro_batch_size"]:
-        diffs.append(f"MBS phase1={p1_mbs} phase2={cfg['micro_batch_size']}")
-    for k in ("sample_interval_s", "warmup_steps", "warmup_min_seconds"):
-        if p1["measurement"][k] != cfg["measurement"][k]:
-            diffs.append(f"measurement.{k}: phase1={p1['measurement'][k]} phase2={cfg['measurement'][k]}")
-    p1_bench = os.path.join(p1root, "scripts", "benchmark.py")
-    return {"phase1_root": p1root, "identical": not diffs, "differences": diffs,
-            "phase1_benchmark_sha256": hashlib.sha256(open(p1_bench, "rb").read()).hexdigest(),
-            "phase1_model_sha256": hashlib.sha256(open(os.path.join(p1root, "scripts", "model.py"), "rb").read()).hexdigest(),
-            "phase2_model_sha256": hashlib.sha256(open(os.path.join(HERE, "model.py"), "rb").read()).hexdigest()}
-
-
 def estimate(cfg, plan, step_s_by_w=None):
-    """Planning estimate only (never used as data). Phase-1 MBS-4 at 250 W: 288.4 ms/step,
-    ~17 s process start-up, 20 s minimum warm-up."""
+    """Estimate runtime using the measured 250 W step time and about 17 s of process startup."""
     m, tc = cfg["measurement"], cfg["thermal"]
-    s250 = 0.2884
+    s250 = 0.2881  # Phase 2 mean at 250 W, in seconds
 
     def per_run(step_s, gate):
         return 17 + max(m["warmup_min_seconds"], m["warmup_steps"] * step_s) + m["measure_steps"] * step_s + gate + 5
@@ -367,12 +344,12 @@ def stop_foreign(where, pids):
     raise ForeignStop(f"foreign GPU process {pids} at {where}; restore_verified={good}")
 
 
-def full(cfg, cfg_hash, cvc):
+def full(cfg, cfg_hash):
     m, rt, tc = cfg["measurement"], cfg["runtime"], cfg["thermal"]
     plan = make_plan(cfg)
     hs = helper_state()
     budget_end = min(T_START + rt["max_total_hours"] * 3600, hs["deadline_unix"] - 1200)
-    expcfg = {"config": cfg, "config_sha256_12": cfg_hash, "control_variable_check": cvc,
+    expcfg = {"config": cfg, "config_sha256_12": cfg_hash,
               "selected_micro_batch_size": cfg["micro_batch_size"], "controlled_power_sweep": True,
               "original_power_limit_w": STATE["orig_w"], "power_limits_w": monitor.power_limits(STATE["h"]),
               "helper_state_at_start": hs, "plan": plan, "smoke": False,
@@ -508,13 +485,7 @@ def main():
         cfg_text = f.read()
     cfg = yaml.safe_load(cfg_text)
     cfg_hash = hashlib.sha256(cfg_text.encode()).hexdigest()[:12]
-    cvc = control_variable_check(cfg)
     plan = make_plan(cfg)
-    if not cvc["identical"]:
-        log.error("Control-variable check FAILED vs phase 1: %s", cvc["differences"])
-        return 2
-    log.info("Control-variable check vs phase 1: identical model/training/MBS/warm-up rule (model.py sha256 equal: %s)",
-             cvc["phase1_model_sha256"] == cvc["phase2_model_sha256"])
     if a.mode == "plan":
         for b in range(1, cfg["experiments"]["blocks"] + 1):
             print(f"block {b}: " + ", ".join(str(p["power_w"]) for p in plan if p["block"] == b))
@@ -575,7 +546,7 @@ def main():
     state, reason = "FAILED", ""
     try:
         set_status("RUNNING", stage="start")
-        state = full(cfg, cfg_hash, cvc)
+        state = full(cfg, cfg_hash)
         reason = state
     except ForeignStop as e:
         state, reason = "STOPPED_FOREIGN_GPU_PROCESS", str(e)

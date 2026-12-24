@@ -4,8 +4,6 @@
 __pycache__/
 *.pyc
 *.tmp
-# byte-identical verification copy made during the /home -> /mnt/data migration
-_migration_verify/
 # raw environment snapshots list the server hostname and other users' account names;
 # a sanitized environment_info.public.json is committed next to each one instead
 **/environment_info.json
